@@ -1,18 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
 .venv/
 venv/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
 .env
-.DS_Store
 
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw datasets: track only approved files through Git LFS
 data/raw/*
+!data/raw/IDE_logs.csv
+!data/raw/passed.csv
+!data/raw/README.txt
+!data/raw/.gitkeep
+
+# Processed and external data
 data/processed/*
 data/external/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/external/.gitkeep
 
+# Models
 models/*.pkl
 models/*.joblib
+
+# System
+.DS_Store
 *.log
