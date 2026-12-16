@@ -159,9 +159,9 @@ The team follows a branch-based collaboration workflow.
 | Member | Branch |
 |---|---|
 | Lav Kumar | `lav-kumar` |
-| Aditya Singh Bisht | `aditya-data-ingestion` |
-| Manash Mandal | `manash-data-engineering` |
-| Ankush Pal | `ankush-dashboard` |
+| Aditya Singh Bisht | `aditya_singh_bisht` |
+| Manash Mandal | `manash` |
+| Ankush Pal | `ankush-pal` |
 
 ## 9. Expected Deliverables
 
