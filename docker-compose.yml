@@ -10,7 +10,7 @@ services:
     environment:
       CLICKHOUSE_DB: cognistream
       CLICKHOUSE_USER: cognistream_user
-      CLICKHOUSE_PASSWORD: Cognistream1234@
+      CLICKHOUSE_PASSWORD: cognistream1234@
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
 
     volumes:
