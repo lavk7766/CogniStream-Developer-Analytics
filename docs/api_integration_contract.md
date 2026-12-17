@@ -61,16 +61,52 @@ All ingestion sources should follow this common structure.
 7. FastAPI retrieves analytics from processed data.
 8. The React dashboard consumes the API responses.
 
-## 5. ClickHouse Integration
+## 5. ClickHouse Integration and Field Mapping
 
-The initial database design prepared by Manash includes:
+The initial database design prepared by Manash contains two tables:
 
 - `cognistream.raw_events`
 - `cognistream.processed_events`
 
-The raw table stores source information and original payloads. The processed table stores normalized event fields.
+### 5.1 Raw Events
 
-The schema remains a draft until database execution, connectivity, and sample insertion are verified.
+The raw table preserves original event payloads.
+
+| Column | Type | Description |
+|---|---|---|
+| raw_record_id | UUID | Database-generated record identifier |
+| source | LowCardinality(String) | Source application |
+| raw_payload | String | Original JSON payload |
+| ingested_at | DateTime64(3, 'UTC') | Database ingestion timestamp |
+
+The ingestion layer must serialize each original event as JSON before storing it in `raw_payload`.
+
+### 5.2 Processed Events
+
+| Column | Type | Mapping |
+|---|---|---|
+| event_id | String | event_id |
+| user_id | String | user_id |
+| project_id | Nullable(String) | project_id |
+| source | LowCardinality(String) | source |
+| event_type | LowCardinality(String) | event_type |
+| event_timestamp | DateTime64(3, 'UTC') | event_timestamp |
+| duration_seconds | Nullable(UInt32) | duration_seconds |
+| metadata | String | JSON-serialized metadata |
+| ingested_at | DateTime64(3, 'UTC') | Database-generated timestamp |
+
+### 5.3 Data Transformation Requirements
+
+1. Validate required fields before processing.
+2. Validate timestamps and normalize them to UTC.
+3. Reject negative duration values.
+4. Validate that metadata contains valid JSON.
+5. Serialize metadata objects into JSON strings before ClickHouse insertion.
+6. Detect duplicates using `(source, event_id)`.
+7. Handle missing user IDs according to the agreed validation policy.
+8. Preserve original payloads in the raw table for traceability.
+
+The current ClickHouse SQL and Polars example are initial drafts. Runtime execution and end-to-end validation remain pending.
 
 ## 6. Proposed FastAPI Endpoints
 
