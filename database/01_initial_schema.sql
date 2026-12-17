@@ -1,5 +1,7 @@
 -- CogniStream: Initial ClickHouse Database Schema
--- Status: Draft - Pending team approval and testing
+-- Status: Locally implemented and validated
+-- Validation date: 17 December 2026
+-- Team schema approval pending
 
 CREATE DATABASE IF NOT EXISTS cognistream;
 
