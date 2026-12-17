@@ -1,0 +1,27 @@
+﻿Original Data:
+shape: (4, 3)
+┌──────────┬─────────┬────────┐
+│ event_id ┆ user_id ┆ source │
+│ ---      ┆ ---     ┆ ---    │
+│ str      ┆ str     ┆ str    │
+╞══════════╪═════════╪════════╡
+│ E001     ┆ DEV01   ┆ GitHub │
+│ E002     ┆ DEV02   ┆ Slack  │
+│ E002     ┆ DEV02   ┆ Slack  │
+│ E003     ┆ null    ┆ Jira   │
+└──────────┴─────────┴────────┘
+
+Cleaned Data:
+shape: (2, 3)
+┌──────────┬─────────┬────────┐
+│ event_id ┆ user_id ┆ source │
+│ ---      ┆ ---     ┆ ---    │
+│ str      ┆ str     ┆ str    │
+╞══════════╪═════════╪════════╡
+│ E001     ┆ DEV01   ┆ GitHub │
+│ E002     ┆ DEV02   ┆ Slack  │
+└──────────┴─────────┴────────┘
+
+Original Records: 4
+Valid Records: 2
+Removed Records: 2

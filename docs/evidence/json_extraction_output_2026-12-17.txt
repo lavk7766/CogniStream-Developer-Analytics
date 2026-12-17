@@ -1,0 +1,36 @@
+﻿Raw Developer Activity Events:
+shape: (4, 4)
+┌───────────────────────────────┬────────┬───────────────────────────────┬─────────────────────────┐
+│ raw_record_id                 ┆ source ┆ raw_payload                   ┆ ingested_at             │
+│ ---                           ┆ ---    ┆ ---                           ┆ ---                     │
+│ str                           ┆ str    ┆ str                           ┆ datetime[μs]            │
+╞═══════════════════════════════╪════════╪═══════════════════════════════╪═════════════════════════╡
+│ 1dff6502-2177-496d-b1a3-e2392 ┆ VSCode ┆ {"event_id":"E004","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 0…                            ┆        ┆ "…                            ┆                         │
+│ ad2b294f-7448-48d4-95fe-a25cf ┆ GitHub ┆ {"event_id":"E001","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 4…                            ┆        ┆ "…                            ┆                         │
+│ e168048e-cf6d-4c7d-819a-39da2 ┆ Jira   ┆ {"event_id":"E003","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 4…                            ┆        ┆ "…                            ┆                         │
+│ ef992c30-0ec5-4959-b1c6-0837c ┆ Slack  ┆ {"event_id":"E002","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ b…                            ┆        ┆ "…                            ┆                         │
+└───────────────────────────────┴────────┴───────────────────────────────┴─────────────────────────┘
+
+Total Raw Records: 4
+
+Structured Developer Activity Events:
+shape: (4, 8)
+┌──────────┬─────────┬────────────┬────────┬────────────────┬──────────────────────┬──────────────────┬─────────────────────────┐
+│ event_id ┆ user_id ┆ project_id ┆ source ┆ event_type     ┆ event_timestamp      ┆ duration_seconds ┆ ingested_at             │
+│ ---      ┆ ---     ┆ ---        ┆ ---    ┆ ---            ┆ ---                  ┆ ---              ┆ ---                     │
+│ str      ┆ str     ┆ str        ┆ str    ┆ str            ┆ str                  ┆ i64              ┆ datetime[μs]            │
+╞══════════╪═════════╪════════════╪════════╪════════════════╪══════════════════════╪══════════════════╪═════════════════════════╡
+│ E001     ┆ DEV01   ┆ PRJ01      ┆ GitHub ┆ commit         ┆ 2026-12-16T09:00:00Z ┆ null             ┆ 2026-12-17 07:14:55.116 │
+│ E002     ┆ DEV01   ┆ PRJ01      ┆ Slack  ┆ message_sent   ┆ 2026-12-16T09:30:00Z ┆ null             ┆ 2026-12-17 07:14:55.116 │
+│ E003     ┆ DEV02   ┆ PRJ01      ┆ Jira   ┆ issue_updated  ┆ 2026-12-16T10:00:00Z ┆ null             ┆ 2026-12-17 07:14:55.116 │
+│ E004     ┆ DEV02   ┆ PRJ01      ┆ VSCode ┆ coding_session ┆ 2026-12-16T10:30:00Z ┆ 5400             ┆ 2026-12-17 07:14:55.116 │
+└──────────┴─────────┴────────────┴────────┴────────────────┴──────────────────────┴──────────────────┴─────────────────────────┘
+
+Total Structured Records: 4
+
+Structured DataFrame Schema:
+Schema({'event_id': String, 'user_id': String, 'project_id': String, 'source': String, 'event_type': String, 'event_timestamp': String, 'duration_seconds': Int64, 'ingested_at': Datetime(time_unit='us', time_zone=None)})

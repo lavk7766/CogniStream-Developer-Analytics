@@ -1,0 +1,67 @@
+﻿============================================================
+COGNISTREAM - DEVELOPER ACTIVITY ANALYTICS
+============================================================
+
+1. Data Quality Summary
+original_records: 4
+valid_records: 4
+invalid_records_removed: 0
+duplicate_records_removed: 0
+total_records_removed: 0
+
+2. Overall Developer Activity Metrics
+total_events: 4
+total_developers: 2
+total_sources: 4
+total_projects: 1
+total_coding_sessions: 1
+total_coding_minutes: 90.0
+
+3. Activities by Developer
+shape: (2, 3)
+┌─────────┬──────────────────┬────────────────┐
+│ user_id ┆ total_activities ┆ active_sources │
+│ ---     ┆ ---              ┆ ---            │
+│ str     ┆ u32              ┆ u32            │
+╞═════════╪══════════════════╪════════════════╡
+│ DEV01   ┆ 2                ┆ 2              │
+│ DEV02   ┆ 2                ┆ 2              │
+└─────────┴──────────────────┴────────────────┘
+
+4. Activities by Source
+shape: (4, 2)
+┌────────┬──────────────┐
+│ source ┆ total_events │
+│ ---    ┆ ---          │
+│ str    ┆ u32          │
+╞════════╪══════════════╡
+│ GitHub ┆ 1            │
+│ Jira   ┆ 1            │
+│ Slack  ┆ 1            │
+│ VSCode ┆ 1            │
+└────────┴──────────────┘
+
+5. Activities by Event Type
+shape: (4, 2)
+┌────────────────┬──────────────┐
+│ event_type     ┆ total_events │
+│ ---            ┆ ---          │
+│ str            ┆ u32          │
+╞════════════════╪══════════════╡
+│ coding_session ┆ 1            │
+│ commit         ┆ 1            │
+│ issue_updated  ┆ 1            │
+│ message_sent   ┆ 1            │
+└────────────────┴──────────────┘
+
+6. Coding Duration by Developer
+shape: (1, 4)
+┌─────────┬─────────────────┬──────────────────────┬──────────────────────┐
+│ user_id ┆ coding_sessions ┆ total_coding_seconds ┆ total_coding_minutes │
+│ ---     ┆ ---             ┆ ---                  ┆ ---                  │
+│ str     ┆ u32             ┆ u64                  ┆ f64                  │
+╞═════════╪═════════════════╪══════════════════════╪══════════════════════╡
+│ DEV02   ┆ 1               ┆ 5400                 ┆ 90.0                 │
+└─────────┴─────────────────┴──────────────────────┴──────────────────────┘
+
+Analytics execution completed successfully.

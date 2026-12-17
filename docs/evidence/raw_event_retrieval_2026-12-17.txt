@@ -1,0 +1,21 @@
+﻿Raw Developer Activity Events:
+shape: (4, 4)
+┌───────────────────────────────┬────────┬───────────────────────────────┬─────────────────────────┐
+│ raw_record_id                 ┆ source ┆ raw_payload                   ┆ ingested_at             │
+│ ---                           ┆ ---    ┆ ---                           ┆ ---                     │
+│ object                        ┆ str    ┆ str                           ┆ datetime[μs]            │
+╞═══════════════════════════════╪════════╪═══════════════════════════════╪═════════════════════════╡
+│ e168048e-cf6d-4c7d-819a-39da2 ┆ Jira   ┆ {"event_id":"E003","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 4…                            ┆        ┆ "…                            ┆                         │
+│ ad2b294f-7448-48d4-95fe-a25cf ┆ GitHub ┆ {"event_id":"E001","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 4…                            ┆        ┆ "…                            ┆                         │
+│ 1dff6502-2177-496d-b1a3-e2392 ┆ VSCode ┆ {"event_id":"E004","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ 0…                            ┆        ┆ "…                            ┆                         │
+│ ef992c30-0ec5-4959-b1c6-0837c ┆ Slack  ┆ {"event_id":"E002","user_id": ┆ 2026-12-17 07:14:55.116 │
+│ b…                            ┆        ┆ "…                            ┆                         │
+└───────────────────────────────┴────────┴───────────────────────────────┴─────────────────────────┘
+
+Total Raw Records: 4
+
+DataFrame Schema:
+Schema({'raw_record_id': Object, 'source': String, 'raw_payload': String, 'ingested_at': Datetime(time_unit='us', time_zone=None)})
