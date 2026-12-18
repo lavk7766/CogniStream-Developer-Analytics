@@ -159,9 +159,9 @@ The team follows a branch-based collaboration workflow.
 | Member | Branch |
 |---|---|
 | Lav Kumar | `lav-kumar` |
-| Aditya Singh Bisht | `aditya-data-ingestion` |
-| Manash Mandal | `manash-data-engineering` |
-| Ankush Pal | `ankush-dashboard` |
+| Aditya Singh Bisht | `aditya_singh_bisht` |
+| Manash Mandal | `manash` |
+| Ankush Pal | `ankush-pal` |
 
 ## 9. Expected Deliverables
 
@@ -187,40 +187,155 @@ The team follows a branch-based collaboration workflow.
 - Saturday is included as a working day.
 - Development, integration, testing, documentation, and final submission are planned throughout the project period.
 
+
 ## 11. Getting Started
 
-Clone the repository:
+### Clone the Repository
 
 ```bash
 git clone https://github.com/lavk7766/CogniStream-Developer-Analytics.git
 cd CogniStream-Developer-Analytics
 ```
 
-Create and activate a Python virtual environment:
+### Python Environment Setup (Windows PowerShell)
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+Create a virtual environment:
+
+```powershell
+python -m venv .venv
 ```
 
-Install Python dependencies once `requirements.txt` is prepared:
+Activate it:
 
-```bash
-pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-Frontend setup will be documented in the frontend directory after the React application is configured.
+Install dependencies:
 
-Service-specific setup instructions for Airflow, ClickHouse, and FastAPI will be added as their configurations are finalized.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-## 12. Project Status
+### Run the Python Ingestion Pipeline
 
-**Current stage:** Project planning, architecture definition, and development setup.
+Generate mock developer activity events from all four sources:
 
-Implementation status for individual modules will be updated as development progresses.
+```powershell
+python -m ingestion.runner --count-per-source 25 --per-page 10 --seed 42 --output data/generated/unified_events.json
+```
 
----
+The runner generates, extracts, normalizes and validates events before saving the unified JSON output.
 
-**Repository:** [CogniStream — Developer Analytics](https://github.com/lavk7766/CogniStream-Developer-Analytics)
+### Run Unit Tests
 
-**Project Team:** Lav Kumar, Aditya Singh Bisht, Manash Mandal, Ankush Pal
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The ingestion implementation includes automated tests for source generators, extraction, pagination, schema validation, error handling and the reusable ingestion runner.
+
+### Project Configuration
+
+The current mock ingestion pipeline does not require external API credentials.
+
+Private configuration files such as `.env` must not be committed to GitHub.
+
+## 12. Python Data Ingestion Implementation
+
+The Python ingestion module currently provides mock activity data from four developer activity sources.
+
+### Implemented Components
+
+| Component | Implementation |
+|---|---|
+| Common Event Schema | ActivityEvent dataclass |
+| GitHub | Mock generator and repository API adapter |
+| Slack | Mock activity generator |
+| Jira | Mock activity generator and optional Cloud API adapter |
+| VS Code | Mock IDE activity generator |
+| Shared Extraction | MockEventSourceClient |
+| Pagination | Multi-page extraction and response validation |
+| HTTP Handling | Timeout, retry and authentication support |
+| Logging | Console and rotating file logging |
+| Validation | Event-level and unified payload validation |
+| Unified Runner | Combines and saves normalized events |
+| Airflow Interface | Reusable run_ingestion() Python function |
+
+### Common Event Structure
+
+Every event follows a unified seven-field schema:
+
+- event_id
+- user_id
+- source
+- event_type
+- timestamp
+- project_id
+- metadata
+
+### Airflow-Callable Interface
+
+The ingestion module exposes:
+
+```python
+from ingestion.runner import run_ingestion
+
+summary = run_ingestion(
+    count_per_source=25,
+    seed=42,
+    project_id="COGNI-CORE",
+    per_page=10,
+    output_path="data/generated/unified_events.json",
+)
+
+print(summary)
+```
+
+The function generates and validates events, saves the resulting JSON dataset and returns a compact execution summary.
+
+The function is ready to be called by an Airflow task. DAG creation and orchestration remain part of the pipeline integration work.
+
+### Generated Output
+
+Generated JSON files are stored under:
+
+```text
+data/generated/
+    github_events.json
+    slack_events.json
+    jira_events.json
+    vscode_events.json
+    unified_events.json
+```
+
+These files contain synthetic mock activity data for development, testing and integration.
+
+## 13. Project Status
+
+**Project Period:** 15 December 2026 – 14 January 2027
+
+**Current Stage:** Python ingestion implementation completed; cross-team integration and remaining project modules are in progress.
+
+### Aditya — Python Data Ingestion Progress
+
+- Four mock activity source generators implemented.
+- Common seven-field event schema implemented.
+- Shared paginated extraction interface implemented.
+- Event and payload validation implemented.
+- Structured logging and HTTP client utilities implemented.
+- Unified ingestion runner implemented.
+- Reusable Airflow-callable ingestion function implemented.
+- JSON output generation and validation verified.
+- Airflow integration documentation prepared.
+
+### Testing Evidence
+
+- Full automated test suite: 105 tests passed.
+- End-to-end mock ingestion: 100 events generated and validated.
+- Four activity sources successfully processed.
+- Twelve mock API pages successfully extracted.
+- Unique event IDs verified.
+- Unified JSON output successfully saved.
+
+Other team members' implementation status will be updated as their deliverables are completed and verified.
