@@ -1,0 +1,359 @@
+{
+    "source": "github",
+    "page": 1,
+    "per_page": 100,
+    "total_count": 25,
+    "has_next_page": false,
+    "events": [
+        {
+            "event_id": "b50d137b-9367-5651-9045-351a9e8cc10a",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-12T08:46:29Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "issue_number": 50,
+                "comment_length": 312
+            }
+        },
+        {
+            "event_id": "f7170205-b97c-59ee-8c91-82a1f06b0fe8",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-12T08:48:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "feature/dashboard",
+                "commits_count": 3
+            }
+        },
+        {
+            "event_id": "c57bbde1-35b3-574b-917b-566f062c0bd7",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.branch.created",
+            "timestamp": "2026-12-12T10:32:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "bugfix/validation",
+                "base_branch": "develop"
+            }
+        },
+        {
+            "event_id": "95a2b8b0-cc44-52a5-8378-3828a91b2c65",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-12T13:25:17Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 193,
+                "review_state": "commented"
+            }
+        },
+        {
+            "event_id": "c818f970-99fe-5baa-ad34-3561d68b248b",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.opened",
+            "timestamp": "2026-12-12T15:51:26Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "issue_number": 230,
+                "labels": [
+                    "priority:high",
+                    "enhancement"
+                ]
+            }
+        },
+        {
+            "event_id": "185b933a-3c0e-5a98-bc46-5a62c39cef4b",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-13T17:56:55Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commits_count": 1
+            }
+        },
+        {
+            "event_id": "7c05bf36-4e5a-574d-89fe-960dc3ff8603",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-13T18:23:28Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "main",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "eab39908-25ba-5365-a0ee-04a9a1bd7208",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.opened",
+            "timestamp": "2026-12-14T10:16:33Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "issue_number": 286,
+                "labels": [
+                    "documentation"
+                ]
+            }
+        },
+        {
+            "event_id": "8fece47b-5645-50d7-a5c7-63efa7d2fa16",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-14T11:45:41Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "issue_number": 239,
+                "comment_length": 331
+            }
+        },
+        {
+            "event_id": "0c7a1e20-5437-5ace-8164-94d94f70cd40",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-14T14:57:37Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "develop",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "aeea8aa0-44b1-519f-8e2e-e44e7f925056",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-15T14:56:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/event-ingestion",
+                "commit_sha": "3f2223bed01d",
+                "files_changed": 12,
+                "insertions": 288,
+                "deletions": 137
+            }
+        },
+        {
+            "event_id": "f004d6f3-2bb8-53b2-b6ab-f6a6a8e7c476",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-15T17:29:33Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "main",
+                "commit_sha": "b881ae270da7",
+                "files_changed": 2,
+                "insertions": 275,
+                "deletions": 68
+            }
+        },
+        {
+            "event_id": "64bc6fbf-cccd-5c98-82d2-db003d9e112f",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-16T08:37:35Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commit_sha": "122c01d74256",
+                "files_changed": 12,
+                "insertions": 31,
+                "deletions": 58
+            }
+        },
+        {
+            "event_id": "6fa2579a-928f-5dac-8ba1-8f48f035ba86",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.pull_request.merged",
+            "timestamp": "2026-12-16T09:18:27Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "pull_request_number": 194,
+                "source_branch": "main",
+                "target_branch": "develop",
+                "additions": 369,
+                "deletions": 67
+            }
+        },
+        {
+            "event_id": "966996d9-80c2-5ccb-92e1-92397d0e9c44",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-17T10:23:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "issue_number": 10,
+                "comment_length": 336
+            }
+        },
+        {
+            "event_id": "1f9931c4-d40e-5e45-8d60-1bc57637ffa5",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-17T12:05:54Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/dashboard",
+                "commit_sha": "741247294739",
+                "files_changed": 11,
+                "insertions": 187,
+                "deletions": 41
+            }
+        },
+        {
+            "event_id": "a441552b-840f-5373-9245-6b00bb0e3169",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-17T13:06:05Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/event-ingestion",
+                "commits_count": 3
+            }
+        },
+        {
+            "event_id": "954fabc5-09e7-5a07-96fe-db972286bf64",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.pull_request.opened",
+            "timestamp": "2026-12-17T15:24:17Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 68,
+                "source_branch": "feature/event-ingestion",
+                "target_branch": "develop"
+            }
+        },
+        {
+            "event_id": "025fc0b0-ed78-558e-8fbd-38173309001b",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-17T18:17:44Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commits_count": 5
+            }
+        },
+        {
+            "event_id": "1794d6b4-55e4-51ce-a859-e852d3b9d0ad",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.pull_request.opened",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "pull_request_number": 199,
+                "source_branch": "bugfix/validation",
+                "target_branch": "develop"
+            }
+        },
+        {
+            "event_id": "ce059a2b-7c91-550a-ae8b-4fec35ec21fa",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 69,
+                "review_state": "changes_requested"
+            }
+        },
+        {
+            "event_id": "769fe962-f85c-521c-b316-3461127db3aa",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "issue_number": 226,
+                "comment_length": 335
+            }
+        },
+        {
+            "event_id": "424814a6-49ce-5178-a4b4-ca3b98d21398",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "main",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "4d609a8c-4195-5e30-8eea-17784e6f952b",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "pull_request_number": 42,
+                "review_state": "changes_requested"
+            }
+        },
+        {
+            "event_id": "1bd37a0c-1861-5b6c-9c04-a07456c14b2f",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-18T05:38:59.423777Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "feature/dashboard",
+                "commit_sha": "8a0b36d8393a",
+                "files_changed": 3,
+                "insertions": 293,
+                "deletions": 147
+            }
+        }
+    ]
+}

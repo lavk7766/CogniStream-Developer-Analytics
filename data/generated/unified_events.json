@@ -1,0 +1,1491 @@
+{
+    "generated_at": "2026-12-18T11:15:13.398623Z",
+    "total_count": 100,
+    "source_counts": {
+        "github": 25,
+        "slack": 25,
+        "jira": 25,
+        "vscode": 25
+    },
+    "events": [
+        {
+            "event_id": "029b3cda-b0a0-56e2-a277-a15b533f7bbe",
+            "user_id": "dev_004",
+            "source": "jira",
+            "event_type": "jira.sprint.completed",
+            "timestamp": "2026-12-12T08:43:39Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "sprint_id": "SPRINT-3",
+                "completed_issue_count": 6
+            }
+        },
+        {
+            "event_id": "b50d137b-9367-5651-9045-351a9e8cc10a",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-12T08:46:29Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "issue_number": 50,
+                "comment_length": 312
+            }
+        },
+        {
+            "event_id": "f7170205-b97c-59ee-8c91-82a1f06b0fe8",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-12T08:48:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "feature/dashboard",
+                "commits_count": 3
+            }
+        },
+        {
+            "event_id": "6120efcd-82c5-5e37-af5d-42eb7e6d59f2",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-12T09:08:47Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "7f8439ca-8847-a774-b79f-98f51e58b604",
+                "message_length": 152,
+                "mentions_count": 3,
+                "thread_reply_count": 2
+            }
+        },
+        {
+            "event_id": "da5aaba1-7f3e-5bdc-ac35-13dd86158cb6",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-12T09:49:20Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "2f9e383b-ba71-1a18-5e38-a9ff44a3f944",
+                "message_length": 364,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "c57bbde1-35b3-574b-917b-566f062c0bd7",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.branch.created",
+            "timestamp": "2026-12-12T10:32:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "bugfix/validation",
+                "base_branch": "develop"
+            }
+        },
+        {
+            "event_id": "95a2b8b0-cc44-52a5-8378-3828a91b2c65",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-12T13:25:17Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 193,
+                "review_state": "commented"
+            }
+        },
+        {
+            "event_id": "05f83c2b-dbde-52e9-be7a-8e797d9dce17",
+            "user_id": "dev_004",
+            "source": "jira",
+            "event_type": "jira.issue.assigned",
+            "timestamp": "2026-12-12T14:44:08Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-228",
+                "assignee_user_id": "dev_002"
+            }
+        },
+        {
+            "event_id": "89355751-9f74-5cc5-9e8c-0eed3308b018",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.workspace.closed",
+            "timestamp": "2026-12-12T15:06:11Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_010",
+                "active_duration_seconds": 1801
+            }
+        },
+        {
+            "event_id": "c818f970-99fe-5baa-ad34-3561d68b248b",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.opened",
+            "timestamp": "2026-12-12T15:51:26Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "issue_number": 230,
+                "labels": [
+                    "priority:high",
+                    "enhancement"
+                ]
+            }
+        },
+        {
+            "event_id": "60da5b46-61bb-5e37-bcad-9ba8cab893a3",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-12T16:31:54Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "849e28fd-6f02-cd52-b94b-16aa6d82975c",
+                "message_length": 314,
+                "mentions_count": 0,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "e90a82c7-086c-55af-ab47-361821282b00",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-12T16:56:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "1b784c44-d9d2-f5ed-0ec6-9d372d1aa9ea",
+                "message_length": 83,
+                "mentions_count": 3,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "ed54ce71-6a89-5273-b54a-531351919559",
+            "user_id": "dev_001",
+            "source": "jira",
+            "event_type": "jira.issue.commented",
+            "timestamp": "2026-12-12T18:20:22Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-273",
+                "comment_length": 309
+            }
+        },
+        {
+            "event_id": "6ea1dc14-23cf-5de7-8602-385bc53b08d7",
+            "user_id": "dev_001",
+            "source": "jira",
+            "event_type": "jira.issue.assigned",
+            "timestamp": "2026-12-12T18:22:39Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-242",
+                "assignee_user_id": "dev_002"
+            }
+        },
+        {
+            "event_id": "22d7999a-dc53-5525-a938-26bf1eda0780",
+            "user_id": "dev_001",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-12T18:27:45Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-478",
+                "issue_type": "Story",
+                "priority": "High"
+            }
+        },
+        {
+            "event_id": "3dfba1f6-b9a6-5fa0-83c5-d26ce2ab61f3",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.workspace.opened",
+            "timestamp": "2026-12-12T18:54:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_008",
+                "root_folder": "."
+            }
+        },
+        {
+            "event_id": "0aedd103-fe4a-52bd-adb9-10b6dee11797",
+            "user_id": "dev_003",
+            "source": "jira",
+            "event_type": "jira.worklog.logged",
+            "timestamp": "2026-12-13T08:39:41Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-430",
+                "time_spent_minutes": 30
+            }
+        },
+        {
+            "event_id": "5f70215d-12ef-5169-99ee-1f595a1d85ca",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-13T10:29:23Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "04e77af5-9be6-a8ea-7f8e-c4c2994b7a56",
+                "message_length": 283,
+                "mentions_count": 3,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "47d513e0-0c46-5cb9-8cad-c54a27101617",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-13T10:36:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "716d78b2-6cbc-093c-8902-21e8b0a84cd0",
+                "message_length": 320,
+                "mentions_count": 0,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "db38465c-cca5-5c29-859d-6aa71afdd43e",
+            "user_id": "dev_003",
+            "source": "jira",
+            "event_type": "jira.issue.updated",
+            "timestamp": "2026-12-13T10:47:00Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-259",
+                "changed_fields": [
+                    "assignee"
+                ]
+            }
+        },
+        {
+            "event_id": "1c7fd7c7-ffd5-5a16-a3b0-d567a82759e1",
+            "user_id": "dev_004",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-13T12:02:22Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-149",
+                "issue_type": "Epic",
+                "priority": "Critical"
+            }
+        },
+        {
+            "event_id": "63773972-f110-5e13-b1f2-44aff9f708fa",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.workspace.closed",
+            "timestamp": "2026-12-13T12:17:41Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_009",
+                "active_duration_seconds": 9559
+            }
+        },
+        {
+            "event_id": "6a4e2c57-ba3a-5799-861a-aa762b0dada3",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.file.edited",
+            "timestamp": "2026-12-13T13:06:26Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_002",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_added": 50,
+                "lines_deleted": 44,
+                "editing_duration_seconds": 768
+            }
+        },
+        {
+            "event_id": "d2c1e5dc-b25f-5c08-b9f1-3d34eeff0294",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.channel.joined",
+            "timestamp": "2026-12-13T14:12:43Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend"
+            }
+        },
+        {
+            "event_id": "e96ee63a-2a83-50d8-a509-4ec5c48408d7",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.saved",
+            "timestamp": "2026-12-13T14:42:29Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_007",
+                "file_path": "src/components/Dashboard.jsx",
+                "language": "JavaScript",
+                "file_extension": ".jsx",
+                "lines_changed": 32,
+                "save_reason": "auto"
+            }
+        },
+        {
+            "event_id": "218c8e77-99ca-57e9-9909-8a4eaf3da57d",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-13T15:20:19Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "5fdba935-2ea1-e424-7688-26d5ca923139",
+                "emoji": "rocket",
+                "reaction_count": 7
+            }
+        },
+        {
+            "event_id": "6c50d4e4-6892-5c3e-b028-11144fa2fdff",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.worklog.logged",
+            "timestamp": "2026-12-13T15:37:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-177",
+                "time_spent_minutes": 60
+            }
+        },
+        {
+            "event_id": "3f90aed4-dbfa-5ad8-9518-e57847a307b6",
+            "user_id": "dev_003",
+            "source": "vscode",
+            "event_type": "vscode.file.saved",
+            "timestamp": "2026-12-13T15:54:54Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_007",
+                "file_path": "tests/test_ingestion.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_changed": 52,
+                "save_reason": "auto"
+            }
+        },
+        {
+            "event_id": "89da0f08-3d20-56c8-b4ee-2d1f9f018bb3",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-13T17:32:45Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "e9ea2ddb-6370-c470-7ff3-85c8e7df15c6",
+                "message_length": 291,
+                "mentions_count": 1,
+                "thread_reply_count": 2
+            }
+        },
+        {
+            "event_id": "185b933a-3c0e-5a98-bc46-5a62c39cef4b",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-13T17:56:55Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commits_count": 1
+            }
+        },
+        {
+            "event_id": "a47e1284-e624-56c9-bc59-684145b84b10",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-13T18:03:06Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "b9307855-e61f-2da4-a5ab-4237c9715e97",
+                "parent_message_id": "aa032032-8765-6d8e-5486-d49654ce7017",
+                "message_length": 194,
+                "mentions_count": 1
+            }
+        },
+        {
+            "event_id": "7c05bf36-4e5a-574d-89fe-960dc3ff8603",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-13T18:23:28Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "main",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "641f4132-8ac8-5a4c-8fa4-812c2f5c2185",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-13T18:46:52Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "1bb0e975-a576-fe30-065a-916bbede4214",
+                "parent_message_id": "b31bf637-a348-1a49-e1bd-1dc7cc878dc1",
+                "message_length": 37,
+                "mentions_count": 2
+            }
+        },
+        {
+            "event_id": "e8e172f2-ce26-529e-b8d5-0e26aad8a39b",
+            "user_id": "dev_004",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-14T08:04:20Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_010",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "file_extension": ".py"
+            }
+        },
+        {
+            "event_id": "f123d5a7-6396-5812-94fe-8be829af9f46",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.updated",
+            "timestamp": "2026-12-14T08:06:10Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-452",
+                "changed_fields": [
+                    "due_date",
+                    "labels"
+                ]
+            }
+        },
+        {
+            "event_id": "5e471884-3b33-5bc8-9bf2-a6e89a52b184",
+            "user_id": "dev_002",
+            "source": "jira",
+            "event_type": "jira.issue.assigned",
+            "timestamp": "2026-12-14T09:11:24Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-248",
+                "assignee_user_id": "dev_001"
+            }
+        },
+        {
+            "event_id": "47b58d34-3367-5829-9a86-07a746f29c83",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.status_changed",
+            "timestamp": "2026-12-14T10:10:12Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-108",
+                "from_status": "To Do",
+                "to_status": "In Progress"
+            }
+        },
+        {
+            "event_id": "eab39908-25ba-5365-a0ee-04a9a1bd7208",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.opened",
+            "timestamp": "2026-12-14T10:16:33Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "issue_number": 286,
+                "labels": [
+                    "documentation"
+                ]
+            }
+        },
+        {
+            "event_id": "8fece47b-5645-50d7-a5c7-63efa7d2fa16",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-14T11:45:41Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "issue_number": 239,
+                "comment_length": 331
+            }
+        },
+        {
+            "event_id": "cf2a205c-5e25-543b-b06f-9495b659cbfd",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.edited",
+            "timestamp": "2026-12-14T11:52:25Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_009",
+                "file_path": "src/main.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_added": 88,
+                "lines_deleted": 26,
+                "editing_duration_seconds": 609
+            }
+        },
+        {
+            "event_id": "3c3917b9-1873-5758-b5bc-42439453de1f",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-14T11:57:14Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_001",
+                "file_path": "src/components/KpiCard.jsx",
+                "language": "JavaScript",
+                "file_extension": ".jsx"
+            }
+        },
+        {
+            "event_id": "2e81e682-b3c2-5bae-b01d-2fdcc065bcec",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-14T12:33:40Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "c9e8cd93-217f-70b4-e2cb-a0024d8cf839",
+                "message_length": 99,
+                "mentions_count": 1,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "4c0b17e6-1f85-58b8-b1b1-a13ce5f056d7",
+            "user_id": "dev_002",
+            "source": "jira",
+            "event_type": "jira.issue.status_changed",
+            "timestamp": "2026-12-14T13:15:02Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-386",
+                "from_status": "Blocked",
+                "to_status": "To Do"
+            }
+        },
+        {
+            "event_id": "296ad450-b795-5d82-9589-e1f4be118b33",
+            "user_id": "dev_003",
+            "source": "jira",
+            "event_type": "jira.issue.updated",
+            "timestamp": "2026-12-14T13:33:07Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-266",
+                "changed_fields": [
+                    "description",
+                    "summary"
+                ]
+            }
+        },
+        {
+            "event_id": "0c7a1e20-5437-5ace-8164-94d94f70cd40",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-14T14:57:37Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "develop",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "6957e209-de88-5a57-9ae9-d88df51774a6",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-14T14:58:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "899f0915-2f90-e1bf-0d45-7c2258d4cab2",
+                "message_length": 111,
+                "mentions_count": 1,
+                "thread_reply_count": 5
+            }
+        },
+        {
+            "event_id": "0cd407bd-ac43-502d-bbf8-42eef11a3ed3",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-14T15:08:49Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "933d9d81-459d-9901-81b5-84ebfa6b594e",
+                "message_length": 113,
+                "mentions_count": 3,
+                "thread_reply_count": 0
+            }
+        },
+        {
+            "event_id": "2c0a1f9e-c873-50f7-98b5-4a635535ccb2",
+            "user_id": "dev_003",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-14T16:03:40Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-306",
+                "issue_type": "Task",
+                "priority": "High"
+            }
+        },
+        {
+            "event_id": "e5ad9308-9513-51f8-b08e-ebbc49df38b7",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.terminal.command_executed",
+            "timestamp": "2026-12-14T17:51:06Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_009",
+                "terminal_type": "PowerShell",
+                "command_category": "git",
+                "execution_duration_ms": 23795,
+                "exit_code": 0
+            }
+        },
+        {
+            "event_id": "686d3b6b-8b05-5d21-b693-22a07db3dc3f",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-14T17:57:01Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_010",
+                "file_path": "src/styles/dashboard.css",
+                "language": "CSS",
+                "file_extension": ".css"
+            }
+        },
+        {
+            "event_id": "6779fa4f-d46d-5301-a2d6-2f1a86f5aed0",
+            "user_id": "dev_004",
+            "source": "vscode",
+            "event_type": "vscode.debug.session_started",
+            "timestamp": "2026-12-14T18:18:52Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_006",
+                "debugger": "Node.js",
+                "file_path": "tests/test_ingestion.py",
+                "language": "Python"
+            }
+        },
+        {
+            "event_id": "b1cb5194-0130-5057-be66-3751dec8c2ca",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.saved",
+            "timestamp": "2026-12-14T18:46:39Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_005",
+                "file_path": "src/main.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_changed": 64,
+                "save_reason": "auto"
+            }
+        },
+        {
+            "event_id": "34e765db-3ebf-5e1f-9554-0c028e307cb5",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.status_changed",
+            "timestamp": "2026-12-15T09:17:57Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-494",
+                "from_status": "In Progress",
+                "to_status": "Blocked"
+            }
+        },
+        {
+            "event_id": "0e00f8a2-c736-5ccb-a027-e7ecffdeea73",
+            "user_id": "dev_001",
+            "source": "jira",
+            "event_type": "jira.issue.commented",
+            "timestamp": "2026-12-15T09:23:21Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-214",
+                "comment_length": 80
+            }
+        },
+        {
+            "event_id": "9a36e45b-a74d-54f7-a596-31dbe2a9d506",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.channel.joined",
+            "timestamp": "2026-12-15T09:45:02Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development"
+            }
+        },
+        {
+            "event_id": "7c15fe9d-6a4d-5da3-9148-864cdcab24e7",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-15T10:44:03Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_001",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "file_extension": ".py"
+            }
+        },
+        {
+            "event_id": "743830a0-832f-58ac-8e82-15f38d105d57",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.file.edited",
+            "timestamp": "2026-12-15T12:05:19Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_006",
+                "file_path": "src/components/Dashboard.jsx",
+                "language": "JavaScript",
+                "file_extension": ".jsx",
+                "lines_added": 2,
+                "lines_deleted": 7,
+                "editing_duration_seconds": 295
+            }
+        },
+        {
+            "event_id": "3df7e864-eb84-5499-8360-3e5b54328222",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-15T13:47:08Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_002",
+                "file_path": "tests/test_ingestion.py",
+                "language": "Python",
+                "file_extension": ".py"
+            }
+        },
+        {
+            "event_id": "ce78d919-8f9b-5263-b95a-4ab7fce8665d",
+            "user_id": "dev_005",
+            "source": "vscode",
+            "event_type": "vscode.file.edited",
+            "timestamp": "2026-12-15T14:53:24Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_003",
+                "file_path": "src/components/KpiCard.jsx",
+                "language": "JavaScript",
+                "file_extension": ".jsx",
+                "lines_added": 12,
+                "lines_deleted": 35,
+                "editing_duration_seconds": 398
+            }
+        },
+        {
+            "event_id": "aeea8aa0-44b1-519f-8e2e-e44e7f925056",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-15T14:56:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/event-ingestion",
+                "commit_sha": "3f2223bed01d",
+                "files_changed": 12,
+                "insertions": 288,
+                "deletions": 137
+            }
+        },
+        {
+            "event_id": "833e0a5a-f5ba-5192-91dd-1743a4b69a4b",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-15T15:44:17Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "5bb10d6f-5244-c251-cde9-e0431d4d5e51",
+                "message_length": 190,
+                "mentions_count": 2,
+                "thread_reply_count": 0
+            }
+        },
+        {
+            "event_id": "3e3e8f73-c391-5a05-b616-b82eeb2bd480",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-15T16:03:06Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "d8cc2afd-9cfd-e533-dc65-a3308bba5d33",
+                "message_length": 281,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "f004d6f3-2bb8-53b2-b6ab-f6a6a8e7c476",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-15T17:29:33Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "main",
+                "commit_sha": "b881ae270da7",
+                "files_changed": 2,
+                "insertions": 275,
+                "deletions": 68
+            }
+        },
+        {
+            "event_id": "441bf8ba-646f-5e7d-8da9-592d0ed0f764",
+            "user_id": "dev_004",
+            "source": "vscode",
+            "event_type": "vscode.terminal.command_executed",
+            "timestamp": "2026-12-15T17:49:59Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_005",
+                "terminal_type": "PowerShell",
+                "command_category": "test",
+                "execution_duration_ms": 4097,
+                "exit_code": 0
+            }
+        },
+        {
+            "event_id": "3279487e-ba6f-528a-965b-ee5d22fab353",
+            "user_id": "dev_004",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-15T18:43:44Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-295",
+                "issue_type": "Epic",
+                "priority": "Medium"
+            }
+        },
+        {
+            "event_id": "64bc6fbf-cccd-5c98-82d2-db003d9e112f",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-16T08:37:35Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commit_sha": "122c01d74256",
+                "files_changed": 12,
+                "insertions": 31,
+                "deletions": 58
+            }
+        },
+        {
+            "event_id": "6fa2579a-928f-5dac-8ba1-8f48f035ba86",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.pull_request.merged",
+            "timestamp": "2026-12-16T09:18:27Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "pull_request_number": 194,
+                "source_branch": "main",
+                "target_branch": "develop",
+                "additions": 369,
+                "deletions": 67
+            }
+        },
+        {
+            "event_id": "61ec24fa-8769-5639-adea-484b91b6c991",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.assigned",
+            "timestamp": "2026-12-16T09:32:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-268",
+                "assignee_user_id": "dev_005"
+            }
+        },
+        {
+            "event_id": "7cc97f9e-1789-57b8-b701-349feda7b9b7",
+            "user_id": "dev_002",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-16T10:08:42Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-138",
+                "issue_type": "Epic",
+                "priority": "Critical"
+            }
+        },
+        {
+            "event_id": "962875ed-6fe1-5589-9a31-eb30be8726bb",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.window.blurred",
+            "timestamp": "2026-12-16T10:40:50Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_001",
+                "idle_gap_seconds": 434
+            }
+        },
+        {
+            "event_id": "a5dffd44-c3d9-568d-922d-b0ac8edc118f",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-16T12:05:53Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_009",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "file_extension": ".py"
+            }
+        },
+        {
+            "event_id": "bc2671ba-3345-55bf-b82d-95e1040ab595",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.file.saved",
+            "timestamp": "2026-12-16T13:19:10Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_003",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_changed": 7,
+                "save_reason": "auto"
+            }
+        },
+        {
+            "event_id": "9b96cab7-6169-52ec-a3e4-eff7572a47e9",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-16T15:57:49Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "6a387a4e-f770-2500-791a-a55f0a9574a7",
+                "parent_message_id": "5badd3cc-1569-f64b-c60e-43ae9a1394ff",
+                "message_length": 47,
+                "mentions_count": 2
+            }
+        },
+        {
+            "event_id": "6b947d75-a3c3-5c0b-9391-6ac9ef878ed2",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.debug.session_ended",
+            "timestamp": "2026-12-16T18:02:57Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS001",
+                "workspace_name": "cognistream-api",
+                "session_id": "session_010",
+                "debugger": "Python Debugger",
+                "file_path": "src/data/processor.py",
+                "language": "Python",
+                "duration_seconds": 442,
+                "outcome": "stopped"
+            }
+        },
+        {
+            "event_id": "639d36db-9ea7-50e6-b65e-2714712e0617",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-17T08:46:13Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "71bda784-ab1f-c650-91ca-33aa493bc738",
+                "message_length": 173,
+                "mentions_count": 3,
+                "thread_reply_count": 3
+            }
+        },
+        {
+            "event_id": "0e654c52-dfd6-5903-8d46-6fe9b9e2ebf2",
+            "user_id": "dev_002",
+            "source": "jira",
+            "event_type": "jira.worklog.logged",
+            "timestamp": "2026-12-17T10:16:47Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-497",
+                "time_spent_minutes": 15
+            }
+        },
+        {
+            "event_id": "966996d9-80c2-5ccb-92e1-92397d0e9c44",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-17T10:23:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "issue_number": 10,
+                "comment_length": 336
+            }
+        },
+        {
+            "event_id": "66205534-d050-5ac5-a0d0-6b3830f884bc",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-17T10:28:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "b30207e3-1bc0-4c84-0190-cbe83fcb670d",
+                "message_length": 132,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "28f3b519-f0a0-50ef-9047-60d577c7df2c",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-17T11:02:05Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "d65371ec-45f5-c801-ef9b-37c3b3085d9b",
+                "parent_message_id": "7b537dc7-12d4-8c0c-cb59-c491a5c38d2e",
+                "message_length": 195,
+                "mentions_count": 1
+            }
+        },
+        {
+            "event_id": "1f9931c4-d40e-5e45-8d60-1bc57637ffa5",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-17T12:05:54Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/dashboard",
+                "commit_sha": "741247294739",
+                "files_changed": 11,
+                "insertions": 187,
+                "deletions": 41
+            }
+        },
+        {
+            "event_id": "a441552b-840f-5373-9245-6b00bb0e3169",
+            "user_id": "dev_004",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-17T13:06:05Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "feature/event-ingestion",
+                "commits_count": 3
+            }
+        },
+        {
+            "event_id": "8d65ee45-e115-50fd-b3ee-c4519ed11b26",
+            "user_id": "dev_002",
+            "source": "vscode",
+            "event_type": "vscode.file.edited",
+            "timestamp": "2026-12-17T13:17:15Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS002",
+                "workspace_name": "cognistream-dashboard",
+                "session_id": "session_009",
+                "file_path": "src/main.py",
+                "language": "Python",
+                "file_extension": ".py",
+                "lines_added": 20,
+                "lines_deleted": 1,
+                "editing_duration_seconds": 616
+            }
+        },
+        {
+            "event_id": "75faea9f-3edf-5258-8efe-205df776517b",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-17T14:27:06Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "50073c2a-5410-cf59-1dcc-06ad604a6f76",
+                "parent_message_id": "8a7a2dce-2244-d20b-89c8-27ab42d9f952",
+                "message_length": 162,
+                "mentions_count": 0
+            }
+        },
+        {
+            "event_id": "23a6511a-5888-51a4-b76a-f71491aaeffb",
+            "user_id": "dev_001",
+            "source": "vscode",
+            "event_type": "vscode.file.opened",
+            "timestamp": "2026-12-17T14:50:38Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_003",
+                "file_path": "src/styles/dashboard.css",
+                "language": "CSS",
+                "file_extension": ".css"
+            }
+        },
+        {
+            "event_id": "954fabc5-09e7-5a07-96fe-db972286bf64",
+            "user_id": "dev_005",
+            "source": "github",
+            "event_type": "github.pull_request.opened",
+            "timestamp": "2026-12-17T15:24:17Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 68,
+                "source_branch": "feature/event-ingestion",
+                "target_branch": "develop"
+            }
+        },
+        {
+            "event_id": "c237b4de-ea63-590b-8b3d-f7c53d8111cc",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-17T17:50:46Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "ff7f1799-7c6c-3d33-2b7c-b5f241988b6c",
+                "message_length": 256,
+                "mentions_count": 3,
+                "thread_reply_count": 2
+            }
+        },
+        {
+            "event_id": "025fc0b0-ed78-558e-8fbd-38173309001b",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-17T18:17:44Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "branch": "develop",
+                "commits_count": 5
+            }
+        },
+        {
+            "event_id": "3a065e5c-1c25-51fc-beac-dd03d55d7bb3",
+            "user_id": "dev_003",
+            "source": "vscode",
+            "event_type": "vscode.window.blurred",
+            "timestamp": "2026-12-18T08:39:58Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "workspace_id": "WS003",
+                "workspace_name": "cognistream-data",
+                "session_id": "session_010",
+                "idle_gap_seconds": 285
+            }
+        },
+        {
+            "event_id": "769fe962-f85c-521c-b316-3461127db3aa",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.issue.comment_created",
+            "timestamp": "2026-12-18T08:55:07Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "issue_number": 226,
+                "comment_length": 335
+            }
+        },
+        {
+            "event_id": "4d609a8c-4195-5e30-8eea-17784e6f952b",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-18T09:46:31Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "pull_request_number": 42,
+                "review_state": "changes_requested"
+            }
+        },
+        {
+            "event_id": "424814a6-49ce-5178-a4b4-ca3b98d21398",
+            "user_id": "dev_003",
+            "source": "github",
+            "event_type": "github.push.created",
+            "timestamp": "2026-12-18T09:59:23Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "branch": "main",
+                "commits_count": 2
+            }
+        },
+        {
+            "event_id": "48edbf03-192b-5c00-99cc-ba979825c16d",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-18T10:03:53Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "85b25ac3-13b9-3773-e385-44f34678b59a",
+                "message_length": 339,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "1794d6b4-55e4-51ce-a859-e852d3b9d0ad",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.pull_request.opened",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-data",
+                "pull_request_number": 199,
+                "source_branch": "bugfix/validation",
+                "target_branch": "develop"
+            }
+        },
+        {
+            "event_id": "ce059a2b-7c91-550a-ae8b-4fec35ec21fa",
+            "user_id": "dev_001",
+            "source": "github",
+            "event_type": "github.pull_request.review_submitted",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-api",
+                "pull_request_number": 69,
+                "review_state": "changes_requested"
+            }
+        },
+        {
+            "event_id": "1bd37a0c-1861-5b6c-9c04-a07456c14b2f",
+            "user_id": "dev_002",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "repository": "cognistream-dashboard",
+                "branch": "feature/dashboard",
+                "commit_sha": "8a0b36d8393a",
+                "files_changed": 3,
+                "insertions": 293,
+                "deletions": 147
+            }
+        },
+        {
+            "event_id": "f209baf5-b99e-5e8b-8ace-7e6f29109f8b",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "fae98ab1-376e-0b2a-c6ce-fb923012a6aa",
+                "emoji": "check",
+                "reaction_count": 7
+            }
+        },
+        {
+            "event_id": "93150803-30b4-5100-b2d6-f0f079ab504c",
+            "user_id": "dev_001",
+            "source": "jira",
+            "event_type": "jira.issue.commented",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-238",
+                "comment_length": 342
+            }
+        },
+        {
+            "event_id": "e8e9b76f-0584-5df3-a889-691757105b7d",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.created",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-378",
+                "issue_type": "Story",
+                "priority": "High"
+            }
+        },
+        {
+            "event_id": "d369303c-9770-5b48-9204-6aa74c76df34",
+            "user_id": "dev_005",
+            "source": "jira",
+            "event_type": "jira.issue.updated",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-420",
+                "changed_fields": [
+                    "description",
+                    "summary",
+                    "priority"
+                ]
+            }
+        },
+        {
+            "event_id": "8e17f15c-d7f4-513d-8a43-502342a052e9",
+            "user_id": "dev_004",
+            "source": "jira",
+            "event_type": "jira.issue.status_changed",
+            "timestamp": "2026-12-18T11:15:13.347088Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "issue_key": "COG-306",
+                "from_status": "In Review",
+                "to_status": "Done"
+            }
+        }
+    ]
+}
