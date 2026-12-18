@@ -1,0 +1,6 @@
+﻿ClickHouse connection successful!
+ClickHouse Version: 25.8.33.6
+Database: cognistream
+Raw Records: 4
+Processed Records: 4
+Database connectivity test: PASS
