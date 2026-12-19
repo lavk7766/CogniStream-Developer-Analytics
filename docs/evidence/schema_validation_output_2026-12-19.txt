@@ -1,0 +1,90 @@
+﻿-- CogniStream: Schema and Ingestion Compatibility Validation
+-- Date: 19 December 2026
+-- Author: Manash Mandal
+-- All queries are read-only.
+
+-- 1. ClickHouse version
+SELECT version();
+25.8.33.6
+-- 2. Available tables
+SHOW TABLES FROM cognistream;
+processed_events
+raw_events
+-- 3. Raw table definition
+SHOW CREATE TABLE cognistream.raw_events;
+CREATE TABLE cognistream.raw_events\n(\n    `raw_record_id` UUID DEFAULT generateUUIDv4(),\n    `source` LowCardinality(String),\n    `raw_payload` String,\n    `ingested_at` DateTime64(3, \'UTC\') DEFAULT now64(3)\n)\nENGINE = MergeTree\nORDER BY (source, ingested_at, raw_record_id)\nSETTINGS index_granularity = 8192
+-- 4. Processed table definition
+SHOW CREATE TABLE cognistream.processed_events;
+CREATE TABLE cognistream.processed_events\n(\n    `event_id` String,\n    `user_id` String,\n    `project_id` Nullable(String),\n    `source` LowCardinality(String),\n    `event_type` LowCardinality(String),\n    `event_timestamp` DateTime64(3, \'UTC\'),\n    `duration_seconds` Nullable(UInt32),\n    `metadata` String DEFAULT \'{}\',\n    `ingested_at` DateTime64(3, \'UTC\') DEFAULT now64(3)\n)\nENGINE = MergeTree\nORDER BY (user_id, event_timestamp, source, event_id)\nSETTINGS index_granularity = 8192
+-- 5. Raw data count and checksum
+SELECT
+    count() AS raw_count,
+    sum(cityHash64(*)) AS data_checksum
+FROM cognistream.raw_events;
+4	9013642195840521190
+-- 6. Processed data count and checksum
+SELECT
+    count() AS processed_count,
+    sum(cityHash64(*)) AS data_checksum
+FROM cognistream.processed_events;
+4	15082534966940994815
+-- 7. Raw event source coverage
+SELECT
+    source,
+    count() AS total_records
+FROM cognistream.raw_events
+GROUP BY source
+ORDER BY source;
+GitHub	1
+Jira	1
+Slack	1
+VSCode	1
+-- 8. JSON validity
+SELECT count() AS invalid_json_records
+FROM cognistream.raw_events
+WHERE NOT isValidJSON(raw_payload);
+0
+-- 9. Incoming event field extraction
+SELECT
+    source,
+    JSONExtractString(raw_payload, 'event_id') AS event_id,
+    JSONExtractString(raw_payload, 'user_id') AS user_id,
+    JSONExtractString(raw_payload, 'project_id') AS project_id,
+    JSONExtractString(raw_payload, 'event_type') AS event_type,
+    JSONExtractString(raw_payload, 'timestamp') AS event_timestamp
+FROM cognistream.raw_events
+ORDER BY event_id;
+GitHub	E001	DEV01	PRJ01	commit	2026-12-16T09:00:00Z
+Slack	E002	DEV01	PRJ01	message_sent	2026-12-16T09:30:00Z
+Jira	E003	DEV02	PRJ01	issue_updated	2026-12-16T10:00:00Z
+VSCode	E004	DEV02	PRJ01	coding_session	2026-12-16T10:30:00Z
+-- 10. UTC timestamp conversion
+SELECT
+    source,
+    JSONExtractString(raw_payload, 'timestamp') AS original_timestamp,
+    parseDateTime64BestEffortOrNull(
+        JSONExtractString(raw_payload, 'timestamp'),
+        3,
+        'UTC'
+    ) AS parsed_timestamp
+FROM cognistream.raw_events
+ORDER BY source;
+GitHub	2026-12-16T09:00:00Z	2026-12-16 09:00:00.000
+Jira	2026-12-16T10:00:00Z	2026-12-16 10:00:00.000
+Slack	2026-12-16T09:30:00Z	2026-12-16 09:30:00.000
+VSCode	2026-12-16T10:30:00Z	2026-12-16 10:30:00.000
+-- 11. Optional duration validation
+SELECT
+    source,
+    JSONExtractString(raw_payload, 'event_id') AS event_id,
+    JSONExtract(
+        raw_payload,
+        'duration_seconds',
+        'Nullable(UInt32)'
+    ) AS duration_seconds
+FROM cognistream.raw_events
+ORDER BY event_id;
+GitHub	E001	\N
+Slack	E002	\N
+Jira	E003	\N
+VSCode	E004	5400

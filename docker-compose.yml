@@ -8,10 +8,8 @@ services:
       - "127.0.0.1:9000:9000"
 
     environment:
-      CLICKHOUSE_DB: cognistream
-      CLICKHOUSE_USER: cognistream_user
-      CLICKHOUSE_PASSWORD: cognistream1234@
-      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?CLICKHOUSE_USER is required}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?CLICKHOUSE_PASSWORD is required}
 
     volumes:
       - clickhouse_data:/var/lib/clickhouse
