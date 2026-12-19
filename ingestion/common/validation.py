@@ -102,6 +102,7 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
     return errors
 
 
+
 def validate_payload(payload: Any) -> list[str]:
     """Validate the complete unified ingestion payload."""
 
@@ -176,7 +177,7 @@ def validate_payload(payload: Any) -> list[str]:
 
             source = event.get("source")
 
-            if source in SUPPORTED_SOURCES:
+            if isinstance(source, str) and source in SUPPORTED_SOURCES:
                 actual_source_counts[source] += 1
 
     if len(event_ids) != len(set(event_ids)):
@@ -187,6 +188,14 @@ def validate_payload(payload: Any) -> list[str]:
     if not isinstance(source_counts, dict):
         errors.append("source_counts must be a dictionary")
     else:
+        # Reject counts for unsupported sources.
+        for source in source_counts:
+            if source not in SUPPORTED_SOURCES:
+                errors.append(
+                    f"Unsupported source count '{source}'"
+                )
+
+        # Validate every supported source.
         for source in SUPPORTED_SOURCES:
             expected = source_counts.get(source)
 
@@ -205,6 +214,7 @@ def validate_payload(payload: Any) -> list[str]:
                     f"found {actual_source_counts[source]}"
                 )
 
+    # Always return the accumulated validation errors.
     return errors
 
 

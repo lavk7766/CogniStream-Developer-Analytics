@@ -16,7 +16,6 @@ The current ingestion runner supports four mock activity sources:
 |---|---|
 | GitHub | Mock commits, issues, and pull-request activity |
 | Slack | Mock messages and communication activity |
-| Jira | Mock task, status, assignment, and worklog activity |
 | VS Code | Mock coding and IDE activity |
 
 **Note:** The current unified runner uses mock generators. It does not make live API requests to these services.
@@ -105,11 +104,10 @@ After successful execution, `run_ingestion()` returns a dictionary similar to:
 {
     "status": "success",
     "output_path": "absolute/path/to/unified_events.json",
-    "total_count": 100,
+    "total_count": 75,
     "source_counts": {
         "github": 25,
         "slack": 25,
-        "jira": 25,
         "vscode": 25
     },
     "generated_at": "2026-12-18T12:00:00Z"

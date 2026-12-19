@@ -10,7 +10,6 @@ class Source(str, Enum):
 
     GITHUB = "github"
     SLACK = "slack"
-    JIRA = "jira"
     VSCODE = "vscode"
 
 

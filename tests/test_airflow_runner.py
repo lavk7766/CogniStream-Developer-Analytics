@@ -37,14 +37,13 @@ class TestAirflowCallableRunner(unittest.TestCase):
             )
 
             self.assertEqual(summary["status"], "success")
-            self.assertEqual(summary["total_count"], 8)
+            self.assertEqual(summary["total_count"], 6)
 
             self.assertEqual(
                 summary["source_counts"],
                 {
                     "github": 2,
                     "slack": 2,
-                    "jira": 2,
                     "vscode": 2,
                 },
             )
@@ -55,8 +54,8 @@ class TestAirflowCallableRunner(unittest.TestCase):
                 output_path.read_text(encoding="utf-8")
             )
 
-            self.assertEqual(payload["total_count"], 8)
-            self.assertEqual(len(payload["events"]), 8)
+            self.assertEqual(payload["total_count"], 6)
+            self.assertEqual(len(payload["events"]), 6)
 
             self.assertEqual(
                 summary["output_path"],

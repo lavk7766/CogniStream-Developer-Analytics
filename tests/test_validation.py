@@ -41,7 +41,7 @@ class TestEventValidation(unittest.TestCase):
 
     def test_mismatched_event_type(self):
         event = self.event.copy()
-        event["event_type"] = "jira.issue.created"
+        event["event_type"] = "slack.message.created"
 
         errors = validate_event(event)
 
@@ -73,7 +73,21 @@ class TestEventValidation(unittest.TestCase):
 
 
 class TestPayloadValidation(unittest.TestCase):
+    def test_unsupported_source_count_rejected(self):
+        payload = self.payload.copy()
+        payload["source_counts"] = {
+            **self.payload["source_counts"],
+            "jira": 0,
+        }
 
+        errors = validate_payload(payload)
+
+        self.assertTrue(
+            any(
+                "unsupported source count" in error.lower()
+                for error in errors
+            )
+        )
     def setUp(self):
         event = {
             "event_id": "event-001",
@@ -91,7 +105,6 @@ class TestPayloadValidation(unittest.TestCase):
             "source_counts": {
                 "github": 1,
                 "slack": 0,
-                "jira": 0,
                 "vscode": 0,
             },
             "events": [event],

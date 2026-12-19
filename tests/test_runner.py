@@ -25,9 +25,9 @@ class TestUnifiedRunner(unittest.TestCase):
             count_per_source=25,
             end_time=self.reference_time,
         )
-        self.assertEqual(len(events), 100)
+        self.assertEqual(len(events), 75)
 
-    def test_all_four_sources_are_present(self):
+    def test_all_three_sources_are_present(self):
         events = generate_all_events(
             count_per_source=25,
             end_time=self.reference_time,
@@ -37,7 +37,7 @@ class TestUnifiedRunner(unittest.TestCase):
 
         self.assertEqual(
             sources,
-            {"github", "slack", "jira", "vscode"},
+            {"github", "slack", "vscode"},
         )
 
     def test_all_event_ids_are_unique(self):
@@ -89,14 +89,13 @@ class TestUnifiedRunner(unittest.TestCase):
             generated_at=self.reference_time,
         )
 
-        self.assertEqual(payload["total_count"], 100)
+        self.assertEqual(payload["total_count"], 75)
 
         self.assertEqual(
             payload["source_counts"],
             {
                 "github": 25,
                 "slack": 25,
-                "jira": 25,
                 "vscode": 25,
             },
         )
@@ -127,10 +126,10 @@ class TestUnifiedRunner(unittest.TestCase):
                 end_time=self.reference_time,
             )
 
-        self.assertEqual(len(events), 100)
-        self.assertEqual(len(page_calls), 12)
+        self.assertEqual(len(events), 75)
+        self.assertEqual(len(page_calls), 9)
 
-        for source in ("github", "slack", "jira", "vscode"):
+        for source in ("github", "slack", "vscode"):
             source_pages = [
                 page
                 for called_source, page, _ in page_calls

@@ -11,7 +11,6 @@ from typing import Any
 
 from ingestion.github.generator import generate_github_events
 from ingestion.slack.generator import generate_slack_events
-from ingestion.jira.generator import generate_jira_events
 from ingestion.vscode.generator import generate_vscode_events
 
 from ingestion.common.schema import ActivityEvent
@@ -29,7 +28,6 @@ logger = logging.getLogger("cognistream.runner")
 GENERATORS = [
     ("github", generate_github_events),
     ("slack", generate_slack_events),
-    ("jira", generate_jira_events),
     ("vscode", generate_vscode_events),
 ]
 

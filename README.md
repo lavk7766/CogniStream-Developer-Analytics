@@ -8,7 +8,7 @@ An analytics platform designed to collect, process, and visualize developer acti
 
 The platform is designed around four major stages:
 
-1. **Data Ingestion:** Collect developer activity events from GitHub, Slack, Jira, and VS Code using Python-based mock APIs and data sources.
+1. **Data Ingestion:** Collect developer activity events from GitHub, Slack, and VS Code using Python-based mock APIs and data sources.
 2. **Data Processing:** Clean, validate, transform, and organize event data using Python, Polars, and ClickHouse.
 3. **Pipeline Orchestration & Backend:** Automate workflows using Apache Airflow and expose processed analytics through FastAPI.
 4. **Visualization:** Present developer activity patterns, KPIs, uninterrupted activity blocks, and context-switching trends through React and Tremor.js.
@@ -47,7 +47,7 @@ The platform is designed around four major stages:
 
 ```text
 Developer Activity Sources
- GitHub | Slack | Jira | VS Code
+ GitHub | Slack | VS Code
               |
               v
      Python Data Ingestion
@@ -80,7 +80,7 @@ Developer Activity Sources
 ## 5. Core Project Modules
 
 ### Module 1 — Data Ingestion
-- Develop mock data sources for GitHub, Slack, Jira, and VS Code.
+- Develop mock data sources for GitHub, Slack, and VS Code.
 - Extract developer activity events using Python.
 - Handle JSON responses and data inconsistencies.
 - Implement error handling and logging.
@@ -120,7 +120,7 @@ Developer Activity Sources
 | Team Member | Role | Responsibilities |
 |---|---|---|
 | Lav Kumar | Team Lead & Data Pipeline Integration Engineer | Overall architecture, Apache Airflow, DAG development, FastAPI backend, component integration, PR reviews, team coordination, and daily task/progress reporting. |
-| Aditya Singh Bisht | Python & API Data Ingestion Developer | Mock APIs, GitHub/Slack/Jira/VS Code data sources, Python extraction scripts, JSON handling, API error handling, and ingestion testing. |
+| Aditya Singh Bisht | Mock APIs, GitHub/Slack/VS Code data sources, Python extraction scripts, JSON handling, API error handling, and ingestion testing. |
 | Manash Mandal | Data Engineer & Analytics Developer | ClickHouse, database schemas, Polars, data cleaning, transformation, SQL analytics, flow-state blocks, context-switching metrics, and data validation. |
 | Ankush Pal | Frontend & BI Dashboard Developer | React.js, Tremor.js, dashboard design, KPI cards, charts, activity visualizations, FastAPI integration, and dashboard testing. |
 
@@ -252,7 +252,6 @@ The Python ingestion module currently provides mock activity data from four deve
 | Common Event Schema | ActivityEvent dataclass |
 | GitHub | Mock generator and repository API adapter |
 | Slack | Mock activity generator |
-| Jira | Mock activity generator and optional Cloud API adapter |
 | VS Code | Mock IDE activity generator |
 | Shared Extraction | MockEventSourceClient |
 | Pagination | Multi-page extraction and response validation |
@@ -304,7 +303,6 @@ Generated JSON files are stored under:
 data/generated/
     github_events.json
     slack_events.json
-    jira_events.json
     vscode_events.json
     unified_events.json
 ```
