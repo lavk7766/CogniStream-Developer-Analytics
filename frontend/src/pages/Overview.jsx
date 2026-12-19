@@ -1,5 +1,6 @@
-import { Card, Title, AreaChart, BarChart, Grid } from "@tremor/react";
+import { Grid, AreaChart, BarChart } from "@tremor/react";
 import KpiCards from "../components/KpiCards";
+import ChartCard from "../components/ChartCard";
 import { dailyEvents, contextSwitches } from "../data/mockData";
 
 export default function Overview() {
@@ -7,17 +8,15 @@ export default function Overview() {
     <div className="space-y-6">
       <KpiCards />
       <Grid numItemsLg={2} className="gap-6">
-        <Card>
-          <Title>Activity Trend (events per day)</Title>
-          <AreaChart className="mt-4 h-72" data={dailyEvents} index="date"
+        <ChartCard title="Activity trend (events per day)">
+          <AreaChart className="h-72" data={dailyEvents} index="date"
             categories={["GitHub", "Slack", "Jira", "VS Code"]}
             colors={["blue", "emerald", "amber", "violet"]} yAxisWidth={48} />
-        </Card>
-        <Card>
-          <Title>Context Switches per day</Title>
-          <BarChart className="mt-4 h-72" data={contextSwitches} index="date"
+        </ChartCard>
+        <ChartCard title="Context switches per day">
+          <BarChart className="h-72" data={contextSwitches} index="date"
             categories={["Switches"]} colors={["rose"]} yAxisWidth={48} />
-        </Card>
+        </ChartCard>
       </Grid>
     </div>
   );

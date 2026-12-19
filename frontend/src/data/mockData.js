@@ -28,3 +28,11 @@ export const sourceShare = [
   { name: "GitHub", events: 7300 },
   { name: "Jira", events: 3830 },
 ];
+
+export const lastUpdated = "2026-12-19 09:00 UTC";
+
+export const filterOptions = {
+  sources: ["GitHub", "Slack", "Jira", "VS Code"],
+  developers: ["DEV01", "DEV02", "DEV03", "DEV04"],
+  projects: ["PRJ001", "PRJ002"],
+};
