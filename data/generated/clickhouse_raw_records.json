@@ -1,0 +1,312 @@
+{
+  "table": "cognistream.raw_events",
+  "generated_at": "2026-12-19T15:25:01.704642Z",
+  "total_count": 75,
+  "source_counts": {
+    "github": 25,
+    "slack": 25,
+    "vscode": 25
+  },
+  "records": [
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"b50d137b-9367-5651-9045-351a9e8cc10a\",\"event_type\":\"github.issue.comment_created\",\"metadata\":{\"comment_length\":312,\"issue_number\":50,\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-13T08:46:29Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"f7170205-b97c-59ee-8c91-82a1f06b0fe8\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"feature/dashboard\",\"commits_count\":3,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-13T08:48:51Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"6120efcd-82c5-5e37-af5d-42eb7e6d59f2\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH003\",\"channel_name\":\"backend\",\"mentions_count\":3,\"message_id\":\"7f8439ca-8847-a774-b79f-98f51e58b604\",\"message_length\":152,\"thread_reply_count\":2},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-13T09:08:47Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"da5aaba1-7f3e-5bdc-ac35-13dd86158cb6\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH005\",\"channel_name\":\"data-engineering\",\"mentions_count\":0,\"message_id\":\"2f9e383b-ba71-1a18-5e38-a9ff44a3f944\",\"message_length\":364,\"thread_reply_count\":4},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-13T09:49:20Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"c57bbde1-35b3-574b-917b-566f062c0bd7\",\"event_type\":\"github.branch.created\",\"metadata\":{\"base_branch\":\"develop\",\"branch\":\"bugfix/validation\",\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-13T10:32:58Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"4b232775-6b17-5442-8cc6-d6c5897a03c0\",\"event_type\":\"vscode.debug.session_started\",\"metadata\":{\"debugger\":\"Node.js\",\"file_path\":\"src/components/Dashboard.jsx\",\"language\":\"JavaScript\",\"session_id\":\"session_008\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-13T10:42:11Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"539132cb-be4d-5ce1-a7bb-da7d1572b766\",\"event_type\":\"vscode.window.focused\",\"metadata\":{\"idle_gap_seconds\":269,\"session_id\":\"session_005\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-13T13:15:37Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"95a2b8b0-cc44-52a5-8378-3828a91b2c65\",\"event_type\":\"github.pull_request.review_submitted\",\"metadata\":{\"pull_request_number\":193,\"repository\":\"cognistream-api\",\"review_state\":\"commented\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-13T13:25:17Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"3f6d74c3-ca64-5a9a-ba57-1151681b5ba7\",\"event_type\":\"vscode.file.saved\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"src/api/routes.py\",\"language\":\"Python\",\"lines_changed\":77,\"save_reason\":\"auto\",\"session_id\":\"session_008\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-13T14:44:08Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"c818f970-99fe-5baa-ad34-3561d68b248b\",\"event_type\":\"github.issue.opened\",\"metadata\":{\"issue_number\":230,\"labels\":[\"priority:high\",\"enhancement\"],\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-13T15:51:26Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"60da5b46-61bb-5e37-bcad-9ba8cab893a3\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH005\",\"channel_name\":\"data-engineering\",\"mentions_count\":0,\"message_id\":\"849e28fd-6f02-cd52-b94b-16aa6d82975c\",\"message_length\":314,\"thread_reply_count\":1},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-13T16:31:54Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"24eca36e-b8b3-5f63-ab3c-8d4b8069ef5b\",\"event_type\":\"vscode.file.opened\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"tests/test_ingestion.py\",\"language\":\"Python\",\"session_id\":\"session_007\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-13T16:44:19Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"e90a82c7-086c-55af-ab47-361821282b00\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":3,\"message_id\":\"1b784c44-d9d2-f5ed-0ec6-9d372d1aa9ea\",\"message_length\":83,\"thread_reply_count\":1},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-13T16:56:48Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"91adad87-a1d6-598d-8b04-a04fd0d4b95e\",\"event_type\":\"vscode.file.opened\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"src/main.py\",\"language\":\"Python\",\"session_id\":\"session_005\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-14T08:39:41Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"5f70215d-12ef-5169-99ee-1f595a1d85ca\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":3,\"message_id\":\"04e77af5-9be6-a8ea-7f8e-c4c2994b7a56\",\"message_length\":283,\"thread_reply_count\":4},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T10:29:23Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"47d513e0-0c46-5cb9-8cad-c54a27101617\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH001\",\"channel_name\":\"general\",\"mentions_count\":0,\"message_id\":\"716d78b2-6cbc-093c-8902-21e8b0a84cd0\",\"message_length\":320,\"thread_reply_count\":1},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T10:36:51Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"5d20cbd3-dc7c-5156-94a6-8b42a1df5599\",\"event_type\":\"vscode.window.blurred\",\"metadata\":{\"idle_gap_seconds\":326,\"session_id\":\"session_002\",\"workspace_id\":\"WS003\",\"workspace_name\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-14T10:43:39Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"d2c1e5dc-b25f-5c08-b9f1-3d34eeff0294\",\"event_type\":\"slack.channel.joined\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T14:12:43Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"218c8e77-99ca-57e9-9909-8a4eaf3da57d\",\"event_type\":\"slack.reaction.added\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"emoji\":\"rocket\",\"message_id\":\"5fdba935-2ea1-e424-7688-26d5ca923139\",\"reaction_count\":7},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T15:20:19Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"a4a76729-8427-55d5-b220-5fe4ffa80f8a\",\"event_type\":\"vscode.debug.session_started\",\"metadata\":{\"debugger\":\"Python Debugger\",\"file_path\":\"src/components/Dashboard.jsx\",\"language\":\"JavaScript\",\"session_id\":\"session_006\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-14T16:34:18Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"89da0f08-3d20-56c8-b4ee-2d1f9f018bb3\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH003\",\"channel_name\":\"backend\",\"mentions_count\":1,\"message_id\":\"e9ea2ddb-6370-c470-7ff3-85c8e7df15c6\",\"message_length\":291,\"thread_reply_count\":2},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T17:32:45Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"185b933a-3c0e-5a98-bc46-5a62c39cef4b\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"develop\",\"commits_count\":1,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-14T17:56:55Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"a47e1284-e624-56c9-bc59-684145b84b10\",\"event_type\":\"slack.thread.reply_posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":1,\"message_id\":\"b9307855-e61f-2da4-a5ab-4237c9715e97\",\"message_length\":194,\"parent_message_id\":\"aa032032-8765-6d8e-5486-d49654ce7017\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T18:03:06Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"7c05bf36-4e5a-574d-89fe-960dc3ff8603\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"main\",\"commits_count\":2,\"repository\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-14T18:23:28Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"0570406b-d0e0-5890-adc0-e41071cfccf0\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":10,\"file_extension\":\".css\",\"file_path\":\"src/styles/dashboard.css\",\"language\":\"CSS\",\"lines_added\":19,\"lines_deleted\":47,\"session_id\":\"session_004\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-14T18:32:28Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"641f4132-8ac8-5a4c-8fa4-812c2f5c2185\",\"event_type\":\"slack.thread.reply_posted\",\"metadata\":{\"channel_id\":\"CH005\",\"channel_name\":\"data-engineering\",\"mentions_count\":2,\"message_id\":\"1bb0e975-a576-fe30-065a-916bbede4214\",\"message_length\":37,\"parent_message_id\":\"b31bf637-a348-1a49-e1bd-1dc7cc878dc1\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-14T18:46:52Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"7bf326a2-ee23-5231-8f57-8fb52e4913ef\",\"event_type\":\"vscode.terminal.command_executed\",\"metadata\":{\"command_category\":\"environment\",\"execution_duration_ms\":26378,\"exit_code\":0,\"session_id\":\"session_006\",\"terminal_type\":\"bash\",\"workspace_id\":\"WS003\",\"workspace_name\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-14T18:51:21Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"5bb50d22-a8af-5502-9c94-801938c1f6a4\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":14,\"file_extension\":\".py\",\"file_path\":\"src/api/routes.py\",\"language\":\"Python\",\"lines_added\":15,\"lines_deleted\":36,\"session_id\":\"session_004\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-15T09:11:24Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"eab39908-25ba-5365-a0ee-04a9a1bd7208\",\"event_type\":\"github.issue.opened\",\"metadata\":{\"issue_number\":286,\"labels\":[\"documentation\"],\"repository\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-15T10:16:33Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"8fece47b-5645-50d7-a5c7-63efa7d2fa16\",\"event_type\":\"github.issue.comment_created\",\"metadata\":{\"comment_length\":331,\"issue_number\":239,\"repository\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-15T11:45:41Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"f929ba77-d847-5478-aa9b-820afe3b8e5e\",\"event_type\":\"vscode.workspace.closed\",\"metadata\":{\"active_duration_seconds\":563,\"session_id\":\"session_004\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-15T12:01:02Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"2e81e682-b3c2-5bae-b01d-2fdcc065bcec\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"mentions_count\":1,\"message_id\":\"c9e8cd93-217f-70b4-e2cb-a0024d8cf839\",\"message_length\":99,\"thread_reply_count\":1},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-15T12:33:40Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"0c7a1e20-5437-5ace-8164-94d94f70cd40\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"develop\",\"commits_count\":2,\"repository\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-15T14:57:37Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"6957e209-de88-5a57-9ae9-d88df51774a6\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":1,\"message_id\":\"899f0915-2f90-e1bf-0d45-7c2258d4cab2\",\"message_length\":111,\"thread_reply_count\":5},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-15T14:58:51Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"0cd407bd-ac43-502d-bbf8-42eef11a3ed3\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH005\",\"channel_name\":\"data-engineering\",\"mentions_count\":3,\"message_id\":\"933d9d81-459d-9901-81b5-84ebfa6b594e\",\"message_length\":113,\"thread_reply_count\":0},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-15T15:08:49Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"fd4b5832-0c3e-5312-8d27-edf770ecb44b\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":79,\"file_extension\":\".py\",\"file_path\":\"src/api/routes.py\",\"language\":\"Python\",\"lines_added\":72,\"lines_deleted\":31,\"session_id\":\"session_004\",\"workspace_id\":\"WS003\",\"workspace_name\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-15T16:52:23Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"9a36e45b-a74d-54f7-a596-31dbe2a9d506\",\"event_type\":\"slack.channel.joined\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-16T09:45:02Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"aeea8aa0-44b1-519f-8e2e-e44e7f925056\",\"event_type\":\"github.commit.created\",\"metadata\":{\"branch\":\"feature/event-ingestion\",\"commit_sha\":\"3f2223bed01d\",\"deletions\":137,\"files_changed\":12,\"insertions\":288,\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-16T14:56:58Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"833e0a5a-f5ba-5192-91dd-1743a4b69a4b\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"mentions_count\":2,\"message_id\":\"5bb10d6f-5244-c251-cde9-e0431d4d5e51\",\"message_length\":190,\"thread_reply_count\":0},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-16T15:44:17Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"3e3e8f73-c391-5a05-b616-b82eeb2bd480\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH001\",\"channel_name\":\"general\",\"mentions_count\":0,\"message_id\":\"d8cc2afd-9cfd-e533-dc65-a3308bba5d33\",\"message_length\":281,\"thread_reply_count\":4},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-16T16:03:06Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"08df9d12-00c8-5774-8c93-6562411d447f\",\"event_type\":\"vscode.file.opened\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"src/data/processor.py\",\"language\":\"Python\",\"session_id\":\"session_005\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-16T16:32:03Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"f004d6f3-2bb8-53b2-b6ab-f6a6a8e7c476\",\"event_type\":\"github.commit.created\",\"metadata\":{\"branch\":\"main\",\"commit_sha\":\"b881ae270da7\",\"deletions\":68,\"files_changed\":2,\"insertions\":275,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-16T17:29:33Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"d0f838c8-6f8d-5467-a9aa-357f34b1e6d7\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":598,\"file_extension\":\".py\",\"file_path\":\"src/main.py\",\"language\":\"Python\",\"lines_added\":29,\"lines_deleted\":0,\"session_id\":\"session_001\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-16T18:22:39Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"64bc6fbf-cccd-5c98-82d2-db003d9e112f\",\"event_type\":\"github.commit.created\",\"metadata\":{\"branch\":\"develop\",\"commit_sha\":\"122c01d74256\",\"deletions\":58,\"files_changed\":12,\"insertions\":31,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-17T08:37:35Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"6fa2579a-928f-5dac-8ba1-8f48f035ba86\",\"event_type\":\"github.pull_request.merged\",\"metadata\":{\"additions\":369,\"deletions\":67,\"pull_request_number\":194,\"repository\":\"cognistream-dashboard\",\"source_branch\":\"main\",\"target_branch\":\"develop\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-17T09:18:27Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"de6d1d08-34d3-5417-b25d-fbd8e5990aad\",\"event_type\":\"vscode.file.saved\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"tests/test_ingestion.py\",\"language\":\"Python\",\"lines_changed\":63,\"save_reason\":\"manual\",\"session_id\":\"session_010\",\"workspace_id\":\"WS003\",\"workspace_name\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T09:32:48Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"897a401b-d2c2-52a3-a21e-cb4c4fe555ad\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":492,\"file_extension\":\".jsx\",\"file_path\":\"src/components/Dashboard.jsx\",\"language\":\"JavaScript\",\"lines_added\":13,\"lines_deleted\":30,\"session_id\":\"session_005\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T09:40:52Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"3b4924d7-fef0-5abd-8d01-e64b67e9dc39\",\"event_type\":\"vscode.workspace.opened\",\"metadata\":{\"root_folder\":\".\",\"session_id\":\"session_004\",\"workspace_id\":\"WS002\",\"workspace_name\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T10:44:33Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"c5e1b299-49d4-5ab8-a39b-cb3172e72d4a\",\"event_type\":\"vscode.terminal.command_executed\",\"metadata\":{\"command_category\":\"environment\",\"execution_duration_ms\":2395,\"exit_code\":0,\"session_id\":\"session_005\",\"terminal_type\":\"PowerShell\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T13:04:21Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"10d8302c-95ce-5489-ab78-fdbbb675b405\",\"event_type\":\"vscode.file.saved\",\"metadata\":{\"file_extension\":\".jsx\",\"file_path\":\"src/components/Dashboard.jsx\",\"language\":\"JavaScript\",\"lines_changed\":82,\"save_reason\":\"auto\",\"session_id\":\"session_003\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T13:58:31Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"bc7f88f9-4240-5da9-b319-addf286b4de5\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":140,\"file_extension\":\".py\",\"file_path\":\"src/data/processor.py\",\"language\":\"Python\",\"lines_added\":33,\"lines_deleted\":8,\"session_id\":\"session_009\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-17T14:25:19Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"9b96cab7-6169-52ec-a3e4-eff7572a47e9\",\"event_type\":\"slack.thread.reply_posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":2,\"message_id\":\"6a387a4e-f770-2500-791a-a55f0a9574a7\",\"message_length\":47,\"parent_message_id\":\"5badd3cc-1569-f64b-c60e-43ae9a1394ff\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-17T15:57:49Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"639d36db-9ea7-50e6-b65e-2714712e0617\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"mentions_count\":3,\"message_id\":\"71bda784-ab1f-c650-91ca-33aa493bc738\",\"message_length\":173,\"thread_reply_count\":3},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-18T08:46:13Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"953eabc3-ee01-541c-95b9-818d32289ed0\",\"event_type\":\"vscode.window.blurred\",\"metadata\":{\"idle_gap_seconds\":446,\"session_id\":\"session_004\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-18T10:16:47Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"966996d9-80c2-5ccb-92e1-92397d0e9c44\",\"event_type\":\"github.issue.comment_created\",\"metadata\":{\"comment_length\":336,\"issue_number\":10,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-18T10:23:48Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"66205534-d050-5ac5-a0d0-6b3830f884bc\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"mentions_count\":0,\"message_id\":\"b30207e3-1bc0-4c84-0190-cbe83fcb670d\",\"message_length\":132,\"thread_reply_count\":4},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-18T10:28:48Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"28f3b519-f0a0-50ef-9047-60d577c7df2c\",\"event_type\":\"slack.thread.reply_posted\",\"metadata\":{\"channel_id\":\"CH004\",\"channel_name\":\"frontend\",\"mentions_count\":1,\"message_id\":\"d65371ec-45f5-c801-ef9b-37c3b3085d9b\",\"message_length\":195,\"parent_message_id\":\"7b537dc7-12d4-8c0c-cb59-c491a5c38d2e\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-18T11:02:05Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"1f9931c4-d40e-5e45-8d60-1bc57637ffa5\",\"event_type\":\"github.commit.created\",\"metadata\":{\"branch\":\"feature/dashboard\",\"commit_sha\":\"741247294739\",\"deletions\":41,\"files_changed\":11,\"insertions\":187,\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-18T12:05:54Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"a441552b-840f-5373-9245-6b00bb0e3169\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"feature/event-ingestion\",\"commits_count\":3,\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-18T13:06:05Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"75faea9f-3edf-5258-8efe-205df776517b\",\"event_type\":\"slack.thread.reply_posted\",\"metadata\":{\"channel_id\":\"CH002\",\"channel_name\":\"development\",\"mentions_count\":0,\"message_id\":\"50073c2a-5410-cf59-1dcc-06ad604a6f76\",\"message_length\":162,\"parent_message_id\":\"8a7a2dce-2244-d20b-89c8-27ab42d9f952\"},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-18T14:27:06Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"954fabc5-09e7-5a07-96fe-db972286bf64\",\"event_type\":\"github.pull_request.opened\",\"metadata\":{\"pull_request_number\":68,\"repository\":\"cognistream-api\",\"source_branch\":\"feature/event-ingestion\",\"target_branch\":\"develop\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-18T15:24:17Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"44bf759b-77f5-56e7-9a86-2d7758bde0e6\",\"event_type\":\"vscode.file.opened\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"src/data/processor.py\",\"language\":\"Python\",\"session_id\":\"session_003\",\"workspace_id\":\"WS003\",\"workspace_name\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-18T16:07:54Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"c237b4de-ea63-590b-8b3d-f7c53d8111cc\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH001\",\"channel_name\":\"general\",\"mentions_count\":3,\"message_id\":\"ff7f1799-7c6c-3d33-2b7c-b5f241988b6c\",\"message_length\":256,\"thread_reply_count\":2},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-18T17:50:46Z\",\"user_id\":\"dev_005\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"025fc0b0-ed78-558e-8fbd-38173309001b\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"develop\",\"commits_count\":5,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-18T18:17:44Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"769fe962-f85c-521c-b316-3461127db3aa\",\"event_type\":\"github.issue.comment_created\",\"metadata\":{\"comment_length\":335,\"issue_number\":226,\"repository\":\"cognistream-data\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T08:55:07Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"4d609a8c-4195-5e30-8eea-17784e6f952b\",\"event_type\":\"github.pull_request.review_submitted\",\"metadata\":{\"pull_request_number\":42,\"repository\":\"cognistream-data\",\"review_state\":\"changes_requested\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T09:46:31Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"424814a6-49ce-5178-a4b4-ca3b98d21398\",\"event_type\":\"github.push.created\",\"metadata\":{\"branch\":\"main\",\"commits_count\":2,\"repository\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T09:59:23Z\",\"user_id\":\"dev_003\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"48edbf03-192b-5c00-99cc-ba979825c16d\",\"event_type\":\"slack.message.posted\",\"metadata\":{\"channel_id\":\"CH003\",\"channel_name\":\"backend\",\"mentions_count\":0,\"message_id\":\"85b25ac3-13b9-3773-e385-44f34678b59a\",\"message_length\":339,\"thread_reply_count\":4},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-19T10:03:53Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"822446c0-4e6f-5fd3-8e51-4d33421f556b\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":130,\"file_extension\":\".css\",\"file_path\":\"src/styles/dashboard.css\",\"language\":\"CSS\",\"lines_added\":80,\"lines_deleted\":30,\"session_id\":\"session_001\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-19T11:38:45Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"1794d6b4-55e4-51ce-a859-e852d3b9d0ad\",\"event_type\":\"github.pull_request.opened\",\"metadata\":{\"pull_request_number\":199,\"repository\":\"cognistream-data\",\"source_branch\":\"bugfix/validation\",\"target_branch\":\"develop\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T12:15:14Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"1bd37a0c-1861-5b6c-9c04-a07456c14b2f\",\"event_type\":\"github.commit.created\",\"metadata\":{\"branch\":\"feature/dashboard\",\"commit_sha\":\"8a0b36d8393a\",\"deletions\":147,\"files_changed\":3,\"insertions\":293,\"repository\":\"cognistream-dashboard\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T13:04:32Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "github",
+      "raw_payload": "{\"event_id\":\"ce059a2b-7c91-550a-ae8b-4fec35ec21fa\",\"event_type\":\"github.pull_request.review_submitted\",\"metadata\":{\"pull_request_number\":69,\"repository\":\"cognistream-api\",\"review_state\":\"changes_requested\"},\"project_id\":\"COGNI-CORE\",\"source\":\"github\",\"timestamp\":\"2026-12-19T15:25:01.688684Z\",\"user_id\":\"dev_001\"}"
+    },
+    {
+      "source": "slack",
+      "raw_payload": "{\"event_id\":\"f209baf5-b99e-5e8b-8ace-7e6f29109f8b\",\"event_type\":\"slack.reaction.added\",\"metadata\":{\"channel_id\":\"CH003\",\"channel_name\":\"backend\",\"emoji\":\"check\",\"message_id\":\"fae98ab1-376e-0b2a-c6ce-fb923012a6aa\",\"reaction_count\":7},\"project_id\":\"COGNI-CORE\",\"source\":\"slack\",\"timestamp\":\"2026-12-19T15:25:01.688684Z\",\"user_id\":\"dev_002\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"c1b794f2-b8cb-57a1-992b-ce53f902426d\",\"event_type\":\"vscode.file.saved\",\"metadata\":{\"file_extension\":\".py\",\"file_path\":\"src/data/processor.py\",\"language\":\"Python\",\"lines_changed\":74,\"save_reason\":\"manual\",\"session_id\":\"session_006\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-19T15:25:01.688684Z\",\"user_id\":\"dev_004\"}"
+    },
+    {
+      "source": "vscode",
+      "raw_payload": "{\"event_id\":\"c7fe40fd-2661-54b3-9738-24835132b2d5\",\"event_type\":\"vscode.file.edited\",\"metadata\":{\"editing_duration_seconds\":84,\"file_extension\":\".py\",\"file_path\":\"src/api/routes.py\",\"language\":\"Python\",\"lines_added\":70,\"lines_deleted\":1,\"session_id\":\"session_010\",\"workspace_id\":\"WS001\",\"workspace_name\":\"cognistream-api\"},\"project_id\":\"COGNI-CORE\",\"source\":\"vscode\",\"timestamp\":\"2026-12-19T15:25:01.688684Z\",\"user_id\":\"dev_002\"}"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+
+# CogniStream ClickHouse Data Handoff
+
+## 1. Purpose
+
+This document describes the handoff between Python ingestion and the ClickHouse data-processing layer.
+
+The ingestion module generates normalized developer activity events and converts them into records compatible with the proposed ClickHouse raw_events and processed_events tables.
+
+## 2. Current Source Coverage
+
+The active mock ingestion pipeline supports:
+
+- GitHub
+- Slack
+- VS Code
+
+Jira is excluded from the active pipeline pending team scope agreement.
+
+## 3. Generated Dataset
+
+The unified dataset contains 75 events:
+
+| Source | Events |
+|---|---:|
+| GitHub | 25 |
+| Slack | 25 |
+| VS Code | 25 |
+| Total | 75 |
+
+## 4. ClickHouse Export Files
+
+Generated files are stored in data/generated/.
+
+| File | Description | Records |
+|---|---|---:|
+| clickhouse_raw_records.json | Raw-stage event records | 75 |
+| clickhouse_processed_records.json | Database-mapped event records | 75 |
+
+## 5. Field Mapping
+
+| Ingestion field | ClickHouse field |
+|---|---|
+| event_id | event_id |
+| user_id | user_id |
+| project_id | project_id |
+| source | source |
+| event_type | event_type |
+| timestamp | event_timestamp |
+| duration_seconds | null |
+| metadata | JSON-serialized metadata |
+
+The database is expected to generate raw_record_id and ingested_at.
+
+## 6. Export Commands
+
+Generate ClickHouse-compatible exports:
+
+    python -m ingestion.export_clickhouse_batch
+
+Validate the exported files:
+
+    python -m ingestion.validate_clickhouse_exports
+
+Run the complete automated test suite:
+
+    python -m unittest discover -s tests -v
+
+## 7. Validation Results
+
+Latest verification:
+
+- 75 raw records generated.
+- 75 processed records generated.
+- No duplicate (source, event_id) combinations detected.
+- Source distributions match.
+- UTC timestamps validated.
+- Metadata JSON validated.
+- Raw and processed event mappings compared successfully.
+- 100 automated tests passed.
+
+## 8. Important Implementation Notes
+
+- duration_seconds is currently null because the common event schema does not capture event durations.
+- project_id is currently required by the Python schema.
+- Metadata is serialized into a JSON string for ClickHouse compatibility.
+- Duplicate detection is validated in the export layer, but database-level duplicate handling remains pending.
+- The raw_payload currently contains the serialized normalized ActivityEvent, not the untouched upstream API response envelope.
+- Actual ClickHouse insertion has not yet been implemented or tested.
+
+## 9. Pending Integration Work
+
+1. Obtain the actual ClickHouse CREATE TABLE definitions.
+2. Confirm column types, defaults and nullability.
+3. Confirm duplicate-handling strategy.
+4. Implement the ClickHouse database writer.
+5. Insert and verify raw records.
+6. Validate and insert processed records.
+7. Perform end-to-end ingestion testing with the Airflow pipeline.
