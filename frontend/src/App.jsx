@@ -24,7 +24,7 @@ const defaultFilters = {
 
 export default function App() {
   const [page, setPage] = useState("overview");
-  // Filters are stored here for now. Day 6 connects them to the charts.
+  // Source filtering is connected; other filters await supporting API fields.
   const [filters, setFilters] = useState(defaultFilters);
 
   return (
@@ -33,8 +33,8 @@ export default function App() {
       <main className="flex-1 min-w-0 p-4 md:p-8">
         <PageHeader {...pages[page]} lastUpdated={lastUpdated} />
         <FilterBar filters={filters} onChange={setFilters} />
-        {page === "overview" && <Overview />}
-        {page === "activity" && <Activity />}
+        {page === "overview" && <Overview source={filters.source} />}
+        {page === "activity" && <Activity source={filters.source} />}
         {page === "context" && <ContextSwitching />}
         <ProxyNote />
       </main>

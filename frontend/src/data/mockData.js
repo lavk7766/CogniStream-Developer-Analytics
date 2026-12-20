@@ -43,3 +43,53 @@ export const kpis = [
   { title: "Active Developers", metric: fmt(filterOptions.developers.length), delta: "4.2%", deltaType: "unchanged" },
   { title: "Context Switches", metric: fmt(totalSwitches), delta: "8.1%", deltaType: "moderateDecrease" },
 ];
+
+
+// Return chart and KPI values for the selected activity source.
+export function getDashboardData(source = "all") {
+  const selectedSources =
+    source === "all" ? SOURCES : SOURCES.filter((item) => item.name === source);
+
+  const selectedEvents = dailyEvents.map((row) => ({
+    date: row.date,
+    ...Object.fromEntries(
+      selectedSources.map((item) => [item.name, row[item.name] ?? 0])
+    ),
+  }));
+
+  const selectedSourceShare = selectedSources.map((item) => ({
+    name: item.name,
+    events: dailyEvents.reduce(
+      (sum, row) => sum + (row[item.name] ?? 0),
+      0
+    ),
+  }));
+
+  const totalEvents = selectedSourceShare.reduce(
+    (sum, item) => sum + item.events,
+    0
+  );
+
+  return {
+    events: selectedEvents,
+    sourceShare: selectedSourceShare,
+    sources: selectedSources,
+    kpis: [
+      {
+        title: "Total Events",
+        metric: fmt(totalEvents),
+        description: "Across selected activity sources",
+      },
+      {
+        title: "Active Developers",
+        metric: fmt(filterOptions.developers.length),
+        description: "Mock developer count; not source-filtered",
+      },
+      {
+        title: "Context Switches",
+        metric: fmt(totalSwitches),
+        description: "Across all activity sources",
+      },
+    ],
+  };
+}
