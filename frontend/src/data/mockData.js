@@ -1,16 +1,14 @@
-export const kpis = [
-  { title: "Total Events", metric: "48,230", delta: "12.3%", deltaType: "moderateIncrease" },
-  { title: "Active Developers", metric: "24", delta: "4.2%", deltaType: "unchanged" },
-  { title: "Context Switches", metric: "1,284", delta: "8.1%", deltaType: "moderateDecrease" },
-];
+import { SOURCES } from "../config/sources";
+
+const sourceNames = SOURCES.map((s) => s.name);
 
 export const dailyEvents = [
-  { date: "Mon", GitHub: 1200, Slack: 2100, Jira: 640, "VS Code": 3400 },
-  { date: "Tue", GitHub: 1450, Slack: 1900, Jira: 700, "VS Code": 3800 },
-  { date: "Wed", GitHub: 1100, Slack: 2400, Jira: 820, "VS Code": 3100 },
-  { date: "Thu", GitHub: 1600, Slack: 2000, Jira: 560, "VS Code": 4200 },
-  { date: "Fri", GitHub: 1350, Slack: 2600, Jira: 900, "VS Code": 3600 },
-  { date: "Sat", GitHub: 600, Slack: 800, Jira: 200, "VS Code": 1500 },
+  { date: "Mon", GitHub: 1200, Slack: 2100, "VS Code": 3400 },
+  { date: "Tue", GitHub: 1450, Slack: 1900, "VS Code": 3800 },
+  { date: "Wed", GitHub: 1100, Slack: 2400, "VS Code": 3100 },
+  { date: "Thu", GitHub: 1600, Slack: 2000, "VS Code": 4200 },
+  { date: "Fri", GitHub: 1350, Slack: 2600, "VS Code": 3600 },
+  { date: "Sat", GitHub: 600, Slack: 800, "VS Code": 1500 },
 ];
 
 export const contextSwitches = [
@@ -22,17 +20,26 @@ export const contextSwitches = [
   { date: "Sat", Switches: 90 },
 ];
 
-export const sourceShare = [
-  { name: "VS Code", events: 19600 },
-  { name: "Slack", events: 11800 },
-  { name: "GitHub", events: 7300 },
-  { name: "Jira", events: 3830 },
-];
+export const sourceShare = sourceNames.map((name) => ({
+  name,
+  events: dailyEvents.reduce((sum, row) => sum + (row[name] ?? 0), 0),
+}));
 
 export const lastUpdated = "2026-12-19 09:00 UTC";
 
 export const filterOptions = {
-  sources: ["GitHub", "Slack", "Jira", "VS Code"],
+  sources: sourceNames,
   developers: ["DEV01", "DEV02", "DEV03", "DEV04"],
   projects: ["PRJ001", "PRJ002"],
 };
+
+const fmt = (n) => n.toLocaleString("en-US");
+const totalEvents = sourceShare.reduce((sum, s) => sum + s.events, 0);
+const totalSwitches = contextSwitches.reduce((sum, r) => sum + r.Switches, 0);
+
+// KPI values are calculated from the mock data above so they always match the charts.
+export const kpis = [
+  { title: "Total Events", metric: fmt(totalEvents), delta: "12.3%", deltaType: "moderateIncrease" },
+  { title: "Active Developers", metric: fmt(filterOptions.developers.length), delta: "4.2%", deltaType: "unchanged" },
+  { title: "Context Switches", metric: fmt(totalSwitches), delta: "8.1%", deltaType: "moderateDecrease" },
+];

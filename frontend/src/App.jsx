@@ -10,7 +10,7 @@ import { lastUpdated } from "./data/mockData";
 
 const pages = {
   overview: { title: "Overview", subtitle: "KPI cards and activity trends for the selected filters" },
-  activity: { title: "Activity", subtitle: "How events split across GitHub, Slack, Jira and VS Code" },
+  activity: { title: "Activity", subtitle: "How events split across GitHub, Slack and VS Code" },
   context: { title: "Context Switching", subtitle: "Activity-based context-switching trend" },
 };
 
