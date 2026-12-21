@@ -34,26 +34,41 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
     if not isinstance(event, dict):
         return [f"{prefix}: event must be a dictionary"]
 
+    # Check that all required fields are present.
     for field in REQUIRED_FIELDS:
         if field not in event:
             errors.append(f"{prefix}: missing field '{field}'")
 
+    # Validate fields that must contain non-empty strings.
     for field in [
         "event_id",
         "user_id",
         "source",
         "event_type",
         "timestamp",
-        "project_id",
     ]:
         value = event.get(field)
 
-        if value is not None:
-            if not isinstance(value, str) or not value.strip():
+        if not isinstance(value, str) or not value.strip():
+            errors.append(
+                f"{prefix}: '{field}' must be a non-empty string"
+            )
+
+    # project_id is nullable, but must be valid when supplied.
+    if "project_id" in event:
+        project_id = event["project_id"]
+
+        if project_id is not None:
+            if (
+                not isinstance(project_id, str)
+                or not project_id.strip()
+            ):
                 errors.append(
-                    f"{prefix}: '{field}' must be a non-empty string"
+                    f"{prefix}: 'project_id' must be a "
+                    "non-empty string or None"
                 )
 
+    # Validate source and event type.
     source = event.get("source")
     event_type = event.get("event_type")
 
@@ -71,6 +86,7 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
                 f"{prefix}: event_type does not match source"
             )
 
+    # Validate timestamp.
     timestamp = event.get("timestamp")
 
     if isinstance(timestamp, str) and timestamp.strip():
@@ -92,6 +108,7 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
                 f"{prefix}: invalid ISO 8601 timestamp"
             )
 
+    # Validate metadata.
     metadata = event.get("metadata")
 
     if "metadata" in event and not isinstance(metadata, dict):
@@ -100,7 +117,6 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
         )
 
     return errors
-
 
 
 def validate_payload(payload: Any) -> list[str]:

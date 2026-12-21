@@ -22,7 +22,7 @@ class ActivityEvent:
     source: Source | str
     event_type: str
     timestamp: datetime
-    project_id: str
+    project_id: str | None
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -31,17 +31,27 @@ class ActivityEvent:
             "event_id": self.event_id,
             "user_id": self.user_id,
             "event_type": self.event_type,
-            "project_id": self.project_id,
         }
 
         for name, value in required_fields.items():
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name} must be a non-empty string")
 
+        # Project ID is optional, but must be a non-empty string
+        # when supplied.
+        if self.project_id is not None:
+            if (
+                not isinstance(self.project_id, str)
+                or not self.project_id.strip()
+            ):
+                raise ValueError(
+                    "project_id must be a non-empty string or None"
+                )
+
         # Validate the event source.
         try:
             normalized_source = Source(self.source)
-        except ValueError as exc:
+        except (ValueError, TypeError) as exc:
             raise ValueError(
                 f"Unsupported source: {self.source}"
             ) from exc
