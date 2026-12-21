@@ -1,0 +1,404 @@
+{
+    "source": "slack",
+    "page": 1,
+    "per_page": 100,
+    "total_count": 25,
+    "has_next_page": false,
+    "events": [
+        {
+            "event_id": "b1d054e5-490a-533c-ab28-68653078ccb8",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-12T08:55:07Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "98ae4334-6c12-ace8-ae34-0454cac5b68c",
+                "parent_message_id": "988c24c9-61b1-cd22-6280-1c4510435a10",
+                "message_length": 134,
+                "mentions_count": 2
+            }
+        },
+        {
+            "event_id": "1a260be2-657d-5eaa-be58-afaa602428e3",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-12T11:25:07Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "9e8fc965-0a2c-827e-9832-685694340a03",
+                "message_length": 61,
+                "mentions_count": 3,
+                "thread_reply_count": 5
+            }
+        },
+        {
+            "event_id": "9afdf6d3-9d61-5d6d-a745-2139f006da41",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-12T14:12:06Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "778eedb3-693d-ffbc-6c6f-a6115ab33edf",
+                "emoji": "thumbsup",
+                "reaction_count": 2
+            }
+        },
+        {
+            "event_id": "03f0b588-2ebb-5e4f-bf5a-808539adbc61",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-13T11:45:19Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "7394988f-847f-d9b4-e64d-1bcb702753a1",
+                "emoji": "thumbsup",
+                "reaction_count": 4
+            }
+        },
+        {
+            "event_id": "89a7c81d-45da-558e-ba82-7c4060b45ba4",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-13T13:51:55Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "72d8567d-894a-05e4-30b1-87ef310c0c00",
+                "message_length": 91,
+                "mentions_count": 3,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "e6977219-162e-51ee-bdc0-95e86e413508",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-13T16:42:45Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "f7fd5646-37bb-3eec-4bf5-0b52309d258c",
+                "message_length": 49,
+                "mentions_count": 0,
+                "thread_reply_count": 5
+            }
+        },
+        {
+            "event_id": "c0553697-2225-5658-925f-775852496bea",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-14T08:43:46Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "a4161293-c4c2-e2e3-444e-a7c8c0398710",
+                "message_length": 194,
+                "mentions_count": 0,
+                "thread_reply_count": 2
+            }
+        },
+        {
+            "event_id": "0e278864-eb5f-5c7e-b653-db35a69f7f96",
+            "user_id": "dev_001",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-14T09:59:24Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "9e574f7a-a0ee-89ae-d453-dd324b0dbb41",
+                "emoji": "rocket",
+                "reaction_count": 10
+            }
+        },
+        {
+            "event_id": "3339a716-a538-5d08-a112-fb5223698c22",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-14T17:01:35Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "96da1dac-72ff-5d2a-386e-cbe06b65a6a4",
+                "message_length": 162,
+                "mentions_count": 0,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "6cbbb702-3df4-5526-8068-3495ead9974e",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-15T08:46:56Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "e9a1fa6f-81f7-6d1c-2dbc-2134c30ff46e",
+                "message_length": 74,
+                "mentions_count": 2,
+                "thread_reply_count": 5
+            }
+        },
+        {
+            "event_id": "4d965f8c-ae7f-5e4b-82d9-fabcdab0c1bf",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-15T12:04:13Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "654821d0-7fcd-9eb1-a7ca-d415366eb16f",
+                "emoji": "check",
+                "reaction_count": 3
+            }
+        },
+        {
+            "event_id": "63092ffd-6012-5b16-9b9a-cf05de7f7b62",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-15T14:17:59Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "c4b032cc-d7c5-24a5-5304-317faf42e12f",
+                "message_length": 48,
+                "mentions_count": 1,
+                "thread_reply_count": 0
+            }
+        },
+        {
+            "event_id": "90336a71-2e85-5462-b4f1-9ed3efbaf235",
+            "user_id": "dev_004",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-15T15:13:55Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "fc3d3348-008d-4127-6104-61e32a25a888",
+                "message_length": 219,
+                "mentions_count": 2,
+                "thread_reply_count": 3
+            }
+        },
+        {
+            "event_id": "5788c756-84db-58ea-b14b-5db3f6207b1a",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-16T08:37:35Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "b535106e-122c-9a56-01d7-425638602ab6",
+                "message_length": 343,
+                "mentions_count": 0,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "42811012-86b3-58ff-867b-630b4345be65",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-16T10:23:22Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "a5e5a5ab-aefc-fad8-efc8-9849b3aa7efe",
+                "parent_message_id": "2bcfbe01-a28d-efe3-9bf0-027312476f57",
+                "message_length": 151,
+                "mentions_count": 2
+            }
+        },
+        {
+            "event_id": "4bb40633-1317-5ac2-82b4-c86019c3fdf9",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-16T12:09:13Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "5be6128e-18c2-6797-6142-ea7d17be3111",
+                "parent_message_id": "43b7a3a6-9a8d-ca03-580d-7b71d8f56413",
+                "message_length": 221,
+                "mentions_count": 0
+            }
+        },
+        {
+            "event_id": "02cc41ed-6191-599d-a312-c00453da1fa1",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-16T12:15:03Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "bb5e4bcf-15ed-6269-1429-6c07f26b4776",
+                "message_length": 268,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "14ad5ad3-1f22-52f7-9aa4-bb5d40e789c1",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-17T09:28:51Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "8a63f881-ffd0-f9d5-a6f2-f7b80cf35b58",
+                "message_length": 27,
+                "mentions_count": 0,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "e485c1c0-b044-50db-bbf8-bc451cfeb983",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-17T10:23:48Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH005",
+                "channel_name": "data-engineering",
+                "message_id": "87c5421e-ec24-a3c5-c754-108ff4188f3f",
+                "parent_message_id": "52fbe43b-9954-6eb4-0025-7ad1eb2263dd",
+                "message_length": 140,
+                "mentions_count": 0
+            }
+        },
+        {
+            "event_id": "183b3f77-4444-5ca4-9fbf-aaeb06543f86",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-17T16:34:16Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH004",
+                "channel_name": "frontend",
+                "message_id": "5cabcc97-663f-1c97-9562-69f0e5d7b875",
+                "message_length": 132,
+                "mentions_count": 1,
+                "thread_reply_count": 4
+            }
+        },
+        {
+            "event_id": "6a69643b-de97-5723-8218-80f1eb280918",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.reaction.added",
+            "timestamp": "2026-12-17T18:30:35Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "6c52c49f-9b49-bd26-df57-c59a8715a103",
+                "emoji": "eyes",
+                "reaction_count": 9
+            }
+        },
+        {
+            "event_id": "fd898ffd-423d-52e9-9f43-355f544222cd",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.thread.reply_posted",
+            "timestamp": "2026-12-18T05:41:53.974209Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "8b9d2434-e465-e150-bd9c-66b3ad3c2d6d",
+                "parent_message_id": "0822e8f3-6c03-1199-972a-846916419f82",
+                "message_length": 22,
+                "mentions_count": 0
+            }
+        },
+        {
+            "event_id": "22e2b365-8b73-5aab-8505-d8e21a80b243",
+            "user_id": "dev_003",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-18T05:41:53.974209Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH001",
+                "channel_name": "general",
+                "message_id": "19db3ad0-ddd1-dfb2-3b98-2ef8daf61a26",
+                "message_length": 214,
+                "mentions_count": 2,
+                "thread_reply_count": 3
+            }
+        },
+        {
+            "event_id": "51994675-c1b2-5a3d-ad08-badeaf1577b5",
+            "user_id": "dev_002",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-18T05:41:53.974209Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH003",
+                "channel_name": "backend",
+                "message_id": "8a0b3c33-36d8-393a-7c44-1fe7ab4220a7",
+                "message_length": 87,
+                "mentions_count": 3,
+                "thread_reply_count": 1
+            }
+        },
+        {
+            "event_id": "4511f8dd-3363-572c-a17b-04ac9c498edb",
+            "user_id": "dev_005",
+            "source": "slack",
+            "event_type": "slack.message.posted",
+            "timestamp": "2026-12-18T05:41:53.974209Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {
+                "channel_id": "CH002",
+                "channel_name": "development",
+                "message_id": "14822f53-8201-0c62-f5f5-9b220e8fa8e0",
+                "message_length": 115,
+                "mentions_count": 0,
+                "thread_reply_count": 4
+            }
+        }
+    ]
+}
