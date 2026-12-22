@@ -1,21 +1,26 @@
 import { Grid, BarChart, DonutChart } from "@tremor/react";
 import ChartCard from "../components/ChartCard";
-import { getDashboardData } from "../data/mockData";
+import SourceTable from "../components/SourceTable";
+import { SOURCES } from "../config/sources";
 
-export default function Activity({ source = "all" }) {
-  const { events, sourceShare, sources } = getDashboardData(source);
-
+export default function Activity({ data }) {
+  const share = data.stats.map((s) => ({ name: s.name, events: s.events }));
   return (
-    <Grid numItemsLg={2} className="gap-6">
-      <ChartCard title="Events by source">
-        <BarChart className="h-80" data={events} index="date" stack
-          categories={sources.map((s) => s.name)}
-          colors={sources.map((s) => s.color)} yAxisWidth={48} />
+    <div className="space-y-6">
+      <Grid numItemsLg={2} className="gap-6">
+        <ChartCard title="Events by source (stacked)">
+          <BarChart className="h-80" data={data.daily} index="date" stack
+            categories={SOURCES.map((s) => s.name)}
+            colors={SOURCES.map((s) => s.color)} yAxisWidth={48} />
+        </ChartCard>
+        <ChartCard title="Share of events by source">
+          <DonutChart className="h-80" data={share} category="events" index="name"
+            colors={SOURCES.map((s) => s.color)} />
+        </ChartCard>
+      </Grid>
+      <ChartCard title="Source comparison">
+        <SourceTable stats={data.stats} />
       </ChartCard>
-      <ChartCard title="Share of events by source">
-        <DonutChart className="h-80" data={sourceShare} category="events" index="name"
-          colors={sources.map((s) => s.color)} />
-      </ChartCard>
-    </Grid>
+    </div>
   );
 }
