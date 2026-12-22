@@ -22,16 +22,17 @@ The contract reflects the currently available implementation and team updates. U
 
 ## 3. Active Ingestion Sources
 
-The ingestion runner in Aditya's commit `24edbdf` invokes mock generators for all four sources:
+Based on Aditya's latest ClickHouse handoff (`0b86a1a`, 20 December 2026), the active mock ingestion pipeline supports three sources:
 
 - `github`
 - `slack`
-- `jira`
 - `vscode`
 
-These four sources are supported by the current mock ingestion implementation. Whether Jira remains in the final product scope requires team confirmation.
+Jira is excluded from the active pipeline pending team scope agreement. Earlier ingestion commits supported four mock sources, including Jira, but the latest handoff defines the current three-source export scope.
 
-The current implementation does not establish live ingestion from the external GitHub, Slack or Jira APIs.
+These are mock ingestion sources. This does not establish live ingestion from the external GitHub, Slack or other service APIs.
+
+The team must still explicitly confirm which of the three active sources will be integrated first.
 
 ## 4. Common Ingestion Event Schema
 
@@ -65,7 +66,7 @@ The current ActivityEvent model does not include `duration_seconds`. ClickHouse 
 
 ## 5. Proposed Data Pipeline
 
-1. Aditya's Python modules generate mock activity events from the four supported sources.
+1. Aditya's Python modules generate mock activity events from the three currently active sources: github, slack and vscode. Jira remains excluded pending team scope agreement.
 2. Events are normalized into the common ActivityEvent schema.
 3. The ingestion runner extracts events through the mock source client, checks for duplicate event IDs, sorts events by timestamp and builds a unified payload.
 4. The unified payload is validated before being written to JSON.
@@ -171,36 +172,36 @@ The exact duplicate-handling strategy and final transformation behavior require 
 
 These endpoints are proposed and must be implemented and tested before being considered operational.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/health` | Check backend availability |
-| GET | `/health/database` | Check ClickHouse connectivity |
-| GET | `/api/v1/analytics/overview` | Return overall KPI metrics |
-| GET | `/api/v1/analytics/activity` | Return activity trends |
-| GET | `/api/v1/analytics/sessions` | Return activity session summaries |
-| GET | `/api/v1/analytics/context-switches` | Return context-switch activity summaries |
+| Method | Endpoint | Status | Purpose |
+|---|---|---|---|
+| GET | `/health` | Implemented and tested | Check backend availability |
+| GET | `/health/database` | Implemented; mocked tests passed | Check ClickHouse connectivity |
+| GET | `/api/v1/analytics/overview` | Implemented; mocked tests passed | Return total events, active developers and last update |
+| GET | `/api/v1/analytics/activity` | Implemented; mocked tests passed | Return daily activity and source totals |
+| GET | `/api/v1/analytics/sessions` | Pending | Return activity session summaries |
+| GET | `/api/v1/analytics/context-switches` | Pending | Return context-switch activity summaries |
 
-## 8. Example Overview Response
+The analytics tests use mocked ClickHouse responses. Live database query execution has not yet been verified.
+
+
+## 8. Implemented Overview Response Example
 
 ```json
 {
   "total_events": 1250,
   "active_developers": 8,
-  "context_switches": 145,
   "last_updated": "2026-12-19T18:00:00Z"
 }
 ```
 
 The values are illustrative and are not actual database results.
 
-## 9. Standard Error Response
+
+## 9. Current Error Responses
 
 ```json
 {
-  "error": {
-    "code": "INTERNAL_SERVER_ERROR",
-    "message": "Unable to retrieve analytics data"
-  }
+  "detail": "Unsupported source. Use github, slack or vscode."
 }
 ```
 
