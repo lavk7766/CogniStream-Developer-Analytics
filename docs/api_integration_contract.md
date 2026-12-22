@@ -1,28 +1,41 @@
 # CogniStream API Integration Contract
 
-**Project:** CogniStream – Developer Flow-State & Cognitive Load Analytics  
-**Prepared by:** Lav Kumar  
-**Date:** 17 December 2026  
-**Status:** Initial Draft – Pending Team Review
+**Project:** CogniStream Developer Analytics
+**Prepared by:** Lav Kumar
+**Date:** 20 December 2026
+**Status:** Draft — Pending Team Approval
 
 ## 1. Purpose
 
-This document defines the initial integration contract between Python ingestion, Airflow orchestration, ClickHouse, FastAPI, and the React dashboard.
+This document defines the integration contract between Python ingestion, Apache Airflow, ClickHouse, FastAPI and the React dashboard.
 
-This is a proposed design and requires team review before implementation is considered finalized.
+The contract reflects the currently available implementation and team updates. Unconfirmed decisions remain explicitly marked as pending.
 
 ## 2. Component Responsibilities
 
 | Component | Responsible Member | Responsibility |
 |---|---|---|
-| Python mock APIs and ingestion | Aditya Singh Bisht | Generate activity events from mock GitHub, Slack, Jira, and VS Code sources. |
-| ClickHouse and Polars | Manash Mandal | Store, clean, transform, and prepare activity data for analytics. |
-| Airflow and FastAPI integration | Lav Kumar | Orchestrate pipeline execution and expose analytics through API endpoints. |
-| React and Tremor dashboard | Ankush Pal | Display analytics using KPI cards and charts. |
+| Python ingestion | Aditya Singh Bisht | Generate and normalize activity events from supported mock sources. |
+| ClickHouse and Polars | Manash Mandal | Store, validate, transform and prepare activity data for analytics. |
+| Airflow and FastAPI | Lav Kumar | Orchestrate pipeline execution and expose analytics through API endpoints. |
+| React and Tremor dashboard | Ankush Pal | Display analytics using KPI cards, charts and activity visualizations. |
 
-## 3. Common Event Schema
+## 3. Active Ingestion Sources
 
-All ingestion sources should follow this common structure.
+The ingestion runner in Aditya's commit `24edbdf` invokes mock generators for all four sources:
+
+- `github`
+- `slack`
+- `jira`
+- `vscode`
+
+These four sources are supported by the current mock ingestion implementation. Whether Jira remains in the final product scope requires team confirmation.
+
+The current implementation does not establish live ingestion from the external GitHub, Slack or Jira APIs.
+
+## 4. Common Ingestion Event Schema
+
+The current ActivityEvent model uses the following structure:
 
 ```json
 {
@@ -30,110 +43,157 @@ All ingestion sources should follow this common structure.
   "user_id": "DEV01",
   "project_id": "PRJ001",
   "source": "github",
-  "event_type": "commit",
-  "event_timestamp": "2026-12-16T10:30:00Z",
-  "duration_seconds": null,
+  "event_type": "github.commit.created",
+  "timestamp": "2026-12-19T10:30:00Z",
   "metadata": {
     "activity_description": "Code commit"
   }
 }
 ```
 
-| Field | Description |
-|---|---|
-| event_id | Unique identifier for an activity event. |
-| user_id | Developer identifier. |
-| project_id | Associated project; nullable if unavailable. |
-| source | GitHub, Slack, Jira, or VS Code. |
-| event_type | Activity type, such as commit, message, task update, or IDE action. |
-| event_timestamp | Event occurrence time in UTC, ISO 8601 format. |
-| duration_seconds | Activity duration; nullable if unavailable. |
-| metadata | Additional source-specific information. |
+| Field | Description | Requirement |
+|---|---|---|
+| event_id | Unique event identifier | Required |
+| user_id | Developer identifier | Required |
+| project_id | Associated project | Required in current ingestion model |
+| source | Lowercase activity source | Required |
+| event_type | Source-specific event category | Required |
+| timestamp | Timezone-aware UTC timestamp | Required |
+| metadata | Additional source-specific JSON attributes | Defaults to empty object |
 
-## 4. Proposed Data Pipeline
+The current ActivityEvent model does not include `duration_seconds`. ClickHouse supports this field as nullable. Missing duration values should be stored as NULL until the team agrees on whether to add the field to the ingestion model.
 
-1. Aditya's Python modules generate or collect activity events.
-2. Events are validated against the common schema.
-3. Airflow schedules and orchestrates ingestion and processing.
-4. Raw payloads are stored in ClickHouse `raw_events`.
-5. Polars cleans and transforms the events.
-6. Validated events are stored in ClickHouse `processed_events`.
-7. FastAPI retrieves analytics from processed data.
-8. The React dashboard consumes the API responses.
+## 5. Proposed Data Pipeline
 
-## 5. ClickHouse Integration and Field Mapping
+1. Aditya's Python modules generate mock activity events from the four supported sources.
+2. Events are normalized into the common ActivityEvent schema.
+3. The ingestion runner extracts events through the mock source client, checks for duplicate event IDs, sorts events by timestamp and builds a unified payload.
+4. The unified payload is validated before being written to JSON.
+5. Airflow is intended to orchestrate ingestion and processing tasks.
+6. Events are handed to ClickHouse's `raw_events` table.
+7. Polars validates and transforms raw events.
+8. Validated events are loaded into `processed_events`.
+9. FastAPI retrieves analytics from processed data.
+10. The React dashboard consumes the API responses.
 
-The initial database design prepared by Manash contains two tables:
+The complete automated end-to-end pipeline is not yet verified.
+
+### 5.1 Verified Ingestion Runner Interface
+
+The callable interface in commit `24edbdf` is:
+
+`run_ingestion()`
+
+Its parameters include:
+
+- `count_per_source`: defaults to 25.
+- `seed`: defaults to 42.
+- `project_id`: defaults to `COGNI-CORE`.
+- `per_page`: defaults to 10.
+- `output_path`: defaults to `data/generated/unified_events.json`.
+- Optional `end_time` and `generated_at` timestamps.
+
+The runner returns a summary containing:
+
+- `status`
+- `output_path`
+- `total_count`
+- `source_counts`
+- `generated_at`
+
+The runner validates the unified payload before writing the JSON file. The callable is designed for use by Airflow or other Python modules; this does not prove that an Airflow DAG or scheduled workflow is implemented.
+
+### 5.2 Verified Payload Validation
+
+The validator checks:
+
+1. Required event fields and non-empty text values.
+2. Supported source identifiers.
+3. The source prefix of each event type.
+4. Valid timezone-aware ISO 8601 timestamps.
+5. Dictionary type for metadata.
+6. Required unified payload fields.
+7. Non-negative total count and reconciliation with the event list.
+8. Duplicate event IDs within the unified payload.
+9. Per-source counts against actual event counts.
+
+## 6. ClickHouse Integration and Field Mapping
+
+The initial database schema contains:
 
 - `cognistream.raw_events`
 - `cognistream.processed_events`
 
-### 5.1 Raw Events
+### 6.1 Raw Events Handoff
 
-The raw table preserves original event payloads.
+The ingestion layer must provide:
 
-| Column | Type | Description |
+| Field | Description |
+|---|---|
+| source | Lowercase source identifier |
+| raw_payload | JSON-serialized normalized event |
+
+The `raw_payload` must preserve the normalized event fields as a JSON string.
+
+ClickHouse automatically generates:
+
+- `raw_record_id`
+- `ingested_at`
+
+### 6.2 Processed Events Mapping
+
+| Ingestion Field | ClickHouse Column | Handling |
 |---|---|---|
-| raw_record_id | UUID | Database-generated record identifier |
-| source | LowCardinality(String) | Source application |
-| raw_payload | String | Original JSON payload |
-| ingested_at | DateTime64(3, 'UTC') | Database ingestion timestamp |
+| event_id | event_id | Direct mapping |
+| user_id | user_id | Direct mapping |
+| project_id | project_id | Required by current ingestion model; database column is nullable |
+| source | source | Lowercase source value |
+| event_type | event_type | Direct mapping |
+| timestamp | event_timestamp | Convert to UTC DateTime64 |
+| duration_seconds | duration_seconds | NULL when unavailable |
+| metadata | metadata | JSON-serialized string |
+| — | ingested_at | Database-generated timestamp |
 
-The ingestion layer must serialize each original event as JSON before storing it in `raw_payload`.
+### 6.3 Transformation Requirements
 
-### 5.2 Processed Events
+1. Validate required event fields.
+2. Parse timestamps and normalize them to UTC.
+3. Map ingestion `timestamp` to database `event_timestamp`.
+4. Store unavailable duration values as NULL.
+5. Serialize metadata dictionaries into JSON strings.
+6. Validate source values against the agreed active source list.
+7. Detect duplicates using the agreed event ID policy.
+8. Preserve raw payloads for traceability.
 
-| Column | Type | Mapping |
-|---|---|---|
-| event_id | String | event_id |
-| user_id | String | user_id |
-| project_id | Nullable(String) | project_id |
-| source | LowCardinality(String) | source |
-| event_type | LowCardinality(String) | event_type |
-| event_timestamp | DateTime64(3, 'UTC') | event_timestamp |
-| duration_seconds | Nullable(UInt32) | duration_seconds |
-| metadata | String | JSON-serialized metadata |
-| ingested_at | DateTime64(3, 'UTC') | Database-generated timestamp |
+The exact duplicate-handling strategy and final transformation behavior require integration testing.
 
-### 5.3 Data Transformation Requirements
+## 7. Proposed FastAPI Endpoints
 
-1. Validate required fields before processing.
-2. Validate timestamps and normalize them to UTC.
-3. Reject negative duration values.
-4. Validate that metadata contains valid JSON.
-5. Serialize metadata objects into JSON strings before ClickHouse insertion.
-6. Detect duplicates using `(source, event_id)`.
-7. Handle missing user IDs according to the agreed validation policy.
-8. Preserve original payloads in the raw table for traceability.
-
-The current ClickHouse SQL and Polars example are initial drafts. Runtime execution and end-to-end validation remain pending.
-
-## 6. Proposed FastAPI Endpoints
-
-These endpoints are proposals and are not yet confirmed as implemented.
+These endpoints are proposed and must be implemented and tested before being considered operational.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/health` | Check backend availability. |
-| GET | `/api/v1/analytics/overview` | Return overall KPI metrics. |
-| GET | `/api/v1/analytics/activity` | Return activity trends. |
-| GET | `/api/v1/analytics/sessions` | Return activity session summaries. |
-| GET | `/api/v1/analytics/context-switches` | Return context-switch activity summaries. |
+| GET | `/health` | Check backend availability |
+| GET | `/health/database` | Check ClickHouse connectivity |
+| GET | `/api/v1/analytics/overview` | Return overall KPI metrics |
+| GET | `/api/v1/analytics/activity` | Return activity trends |
+| GET | `/api/v1/analytics/sessions` | Return activity session summaries |
+| GET | `/api/v1/analytics/context-switches` | Return context-switch activity summaries |
 
-## 7. Example Overview Response
+## 8. Example Overview Response
 
 ```json
 {
   "total_events": 1250,
   "active_developers": 8,
   "context_switches": 145,
-  "last_updated": "2026-12-16T18:00:00Z"
+  "last_updated": "2026-12-19T18:00:00Z"
 }
 ```
 
-The values are illustrative only.
+The values are illustrative and are not actual database results.
 
-## 8. Standard Error Response
+## 9. Standard Error Response
 
 ```json
 {
@@ -144,53 +204,62 @@ The values are illustrative only.
 }
 ```
 
-## 9. Integration Rules
+## 10. Integration Rules
 
-- All timestamps must use UTC.
-- All ingestion sources must follow the agreed event schema.
-- Optional fields must be represented consistently.
-- Event identifiers should be unique within their source.
-- Duplicate handling must occur in the processing pipeline.
-- Raw payloads should be retained for traceability.
+- All event timestamps must use UTC.
+- Source identifiers must use the agreed lowercase naming convention.
+- Raw payloads must be serialized as JSON strings.
+- ClickHouse-generated fields must not be supplied by the ingestion layer.
+- Optional duration values must be handled consistently.
+- Raw events must be retained for traceability.
 - API responses must use consistent JSON structures.
 - Dashboard components must use agreed API response fields.
 - Activity metrics are behavioral proxies, not direct measurements or diagnoses of mental states.
 
-## 10. Team Integration Responsibilities
+## 11. Team Integration Responsibilities
 
 **Aditya**
-- Share sample event JSON and ingestion module structure.
-- Confirm source names and event types.
+- Share the exact callable runner interface and required arguments.
+- Provide sample normalized JSON events for each active source.
+- Confirm source scope and event schema details.
 
 **Manash**
-- Review the common event schema.
-- Confirm ClickHouse column compatibility.
-- Share database connection and table details.
-- Confirm processed table fields with Lav.
+- Confirm ClickHouse schema compatibility.
+- Align Polars transformations with the current ingestion schema.
+- Confirm timestamp mapping and optional duration handling.
+- Support secure database connectivity and ingestion integration.
 
 **Lav**
 - Maintain the integration contract.
 - Coordinate Airflow pipeline dependencies.
 - Develop FastAPI integration.
-- Communicate schema and endpoint changes.
+- Coordinate schema decisions and integration testing.
 
 **Ankush**
-- Review proposed API response structures.
-- Integrate dashboard components with FastAPI.
-- Report missing fields or frontend requirements.
+- Review API response structures.
+- Integrate React components with FastAPI.
+- Test dashboard integration and report missing fields.
 
-## 11. Pending Decisions
+## 12. Pending Decisions and Dependencies
 
-- Final approval of the common event schema.
-- Confirmation of source-specific event types.
-- ClickHouse connection configuration.
-- Airflow DAG task structure and schedule.
-- Final API response fields and query parameters.
-- Authentication and access-control requirements.
-- Dashboard refresh frequency.
+1. Final confirmation of active source scope and Jira status.
+2. Confirmation of project_id requirement.
+3. Decision on adding duration_seconds to ActivityEvent.
+4. Confirmation of event ID uniqueness and duplicate handling.
+5. Exact ingestion runner callable interface and return structure.
+6. Final API response fields and query parameters.
+7. Secure remote ClickHouse connectivity.
+8. Airflow DAG task structure, schedule and retry policy.
+9. Authentication and access-control requirements.
+10. Dashboard refresh frequency.
 
-## 12. Current Status
+## 13. Current Status
 
-This document is an initial integration proposal pending review and approval by the project team.
+This document is an integration draft based on the currently inspected source code, database schema and team updates.
 
-The proposed endpoints and pipeline stages must not be considered implemented until functionality has been tested and verified.
+The raw ClickHouse handoff format has been communicated by Manash. Remote database connectivity, automated ingestion into ClickHouse, Airflow orchestration and live dashboard integration remain pending verification.
+
+No proposed endpoint or pipeline stage should be considered complete until implemented and tested.
+
+**Prepared by:** Lav Kumar
+**Role:** Team Lead & Data Pipeline Integration Engineer
