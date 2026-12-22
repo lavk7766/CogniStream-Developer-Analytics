@@ -1,0 +1,14 @@
+{
+    "total_events_processed": 75,
+    "unique_developers": 5,
+    "unique_sources": 3,
+    "unique_event_types": 16,
+    "unique_projects": 1,
+    "exported_files": [
+        "source_summary.csv",
+        "developer_summary.csv",
+        "event_type_summary.csv",
+        "daily_activity_summary.csv",
+        "project_summary.csv"
+    ]
+}

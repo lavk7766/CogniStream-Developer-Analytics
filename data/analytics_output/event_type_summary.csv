@@ -1,0 +1,17 @@
+event_type,total_events
+slack.message.posted,15
+vscode.file.edited,10
+vscode.file.saved,8
+github.push.created,7
+slack.reaction.added,5
+slack.thread.reply_posted,5
+github.commit.created,5
+github.issue.comment_created,4
+github.pull_request.review_submitted,3
+vscode.file.opened,3
+vscode.terminal.command_executed,3
+github.pull_request.opened,2
+github.issue.opened,2
+vscode.window.focused,1
+github.pull_request.merged,1
+github.branch.created,1
