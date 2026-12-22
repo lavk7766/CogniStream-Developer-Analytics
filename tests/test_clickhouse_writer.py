@@ -114,6 +114,57 @@ class TestClickHouseWriter(unittest.TestCase):
         )
         self.assertEqual(self.client.insert.call_count, 2)
 
+    def test_processed_insert_failure_propagates_after_raw_insert(self):
+        self.client.insert.side_effect = [
+            None,
+            RuntimeError("simulated processed insert failure"),
+        ]
+
+        with self.assertRaisesRegex(
+            RuntimeError,
+            "simulated processed insert failure",
+        ):
+            self.writer.insert_exports(
+                [self.raw],
+                [self.processed],
+            )
+
+        # First insert (raw_events) succeeded in the mock.
+        # Second insert (processed_events) raised an exception.
+        self.assertEqual(self.client.insert.call_count, 2)
+
+        calls = self.client.insert.call_args_list
+
+        self.assertEqual(
+            calls[0].kwargs["table"],
+            "raw_events",
+        )
+
+        self.assertEqual(
+            calls[1].kwargs["table"],
+            "processed_events",
+        )
+    def test_raw_insert_failure_prevents_processed_insert(self):
+        self.client.insert.side_effect = RuntimeError(
+            "simulated raw insert failure"
+        )
+
+        with self.assertRaisesRegex(
+            RuntimeError,
+            "simulated raw insert failure",
+        ):
+            self.writer.insert_exports(
+                [self.raw],
+                [self.processed],
+            )
+
+        # Raw insertion was attempted once and failed.
+        self.assertEqual(self.client.insert.call_count, 1)
+
+        # Processed insertion must never be attempted.
+        first_call = self.client.insert.call_args.kwargs
+
+        self.assertEqual(first_call["table"], "raw_events")
     def test_mismatched_exports_rejected_before_insert(self):
         with self.assertRaises(ValueError):
             self.writer.insert_exports(

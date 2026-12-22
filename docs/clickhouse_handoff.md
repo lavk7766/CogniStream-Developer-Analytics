@@ -97,3 +97,58 @@ Latest verification:
 5. Insert and verify raw records.
 6. Validate and insert processed records.
 7. Perform end-to-end ingestion testing with the Airflow pipeline.
+
+## Insert Failure Handling and Retry Safety
+
+### Current insertion sequence
+
+The ClickHouse writer performs the following operations:
+
+1. Validates raw and processed export batches.
+2. Verifies that both batches contain matching event identities.
+3. Inserts records into `raw_events`.
+4. Inserts records into `processed_events`.
+
+The two table insertions are separate operations and do not form an atomic transaction.
+
+### Tested failure scenarios
+
+**Scenario 1: Raw insert failure**
+
+- The raw insertion raises an exception.
+- The exception propagates to the caller.
+- Processed insertion is not attempted.
+
+**Scenario 2: Processed insert failure**
+
+- Raw insertion succeeds.
+- Processed insertion raises an exception.
+- The failure is logged and propagated.
+- Raw records may already be committed.
+
+Both scenarios are covered by automated writer tests using a mocked ClickHouse client.
+
+### Current limitations
+
+- Automatic database retries are not implemented.
+- Cross-table atomicity is not guaranteed.
+- Database-level duplicate detection has not been verified.
+- Repeating a batch after a partial failure may create duplicate records.
+- Current unit tests do not establish live database insertion behaviour.
+
+### Retry and recovery strategy
+
+Before enabling automatic retries, coordinate with the ClickHouse database owner to confirm:
+
+- Table engine and deduplication configuration.
+- Insert deduplication settings.
+- Support for stable `insert_deduplication_token` values.
+- Appropriate batch identity and retry behaviour.
+
+Until this configuration is confirmed, do not blindly retry an entire batch after a partial insertion failure. Verify the affected records in both tables before retrying.
+
+### Integration status
+
+The writer, validation, connection factory and health-check implementations are locally tested.
+
+Live ClickHouse insertion and database-level retry safety remain pending successful Tailscale connectivity and database configuration verification.
