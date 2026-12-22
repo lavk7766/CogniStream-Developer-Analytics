@@ -88,3 +88,50 @@ export function buildKpis(events, switchRows) {
     { title: "Context Switches", metric: fmt(switches), description: "Source changes between consecutive events (proxy)" },
   ];
 }
+
+export function eventTypeBreakdown(events) {
+  const counts = {};
+  for (const e of events) counts[e.event_type] = (counts[e.event_type] || 0) + 1;
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([type, n]) => ({ type: type.replace(/_/g, " "), Events: n }));
+}
+
+// Events per UTC hour of the day (mock data covers 09:00 to 17:59).
+export function hourlyActivity(events) {
+  const counts = {};
+  for (const e of events) {
+    const h = e.event_timestamp.slice(11, 13);
+    counts[h] = (counts[h] || 0) + 1;
+  }
+  return Array.from({ length: 9 }, (_, i) => {
+    const h = String(9 + i).padStart(2, "0");
+    return { hour: `${h}:00`, Events: counts[h] || 0 };
+  });
+}
+
+export function developerBreakdown(events, developers) {
+  return developers.map((d) => ({
+    developer: d,
+    Events: events.filter((e) => e.user_id === d).length,
+  }));
+}
+
+export function comparisonByDeveloper(events, developers, sourceNames) {
+  return developers.map((d) => ({
+    developer: d,
+    ...Object.fromEntries(
+      sourceNames.map((n) => [n, events.filter((e) => e.user_id === d && e.source === n).length])
+    ),
+  }));
+}
+
+// Only events with a recorded duration_seconds are counted (missing duration stays null).
+export function durationStats(events) {
+  const withDuration = events.filter((e) => e.duration_seconds != null);
+  const totalSeconds = withDuration.reduce((sum, e) => sum + e.duration_seconds, 0);
+  return {
+    count: withDuration.length,
+    avgMinutes: withDuration.length ? totalSeconds / withDuration.length / 60 : 0,
+  };
+}

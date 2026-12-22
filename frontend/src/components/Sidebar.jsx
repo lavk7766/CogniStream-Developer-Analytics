@@ -3,6 +3,7 @@ import { useState } from "react";
 const items = [
   { id: "overview", label: "Overview" },
   { id: "activity", label: "Activity" },
+  { id: "sources", label: "Source Views" },
   { id: "context", label: "Context Switching" },
 ];
 

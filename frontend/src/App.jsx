@@ -6,6 +6,7 @@ import ProxyNote from "./components/ProxyNote";
 import EmptyState from "./components/EmptyState";
 import Overview from "./pages/Overview";
 import Activity from "./pages/Activity";
+import SourceViews from "./pages/SourceViews";
 import ContextSwitching from "./pages/ContextSwitching";
 import { SOURCES } from "./config/sources";
 import { lastUpdated } from "./data/mockData";
@@ -24,6 +25,7 @@ const sourceNames = SOURCES.map((s) => s.name);
 const pages = {
   overview: { title: "Overview", subtitle: "KPI cards and activity trends for the selected filters" },
   activity: { title: "Activity", subtitle: "How events split across GitHub, Slack and VS Code" },
+  sources: { title: "Source Views", subtitle: "Activity in detail for each source" },
   context: { title: "Context Switching", subtitle: "Activity-based context-switching trend" },
 };
 
@@ -57,20 +59,21 @@ export default function App() {
 
   let emptyMessage = null;
   if (dates.length === 0) emptyMessage = "The start date must be on or before the end date.";
-  else if (events.length === 0) emptyMessage = "No activity for the selected filters.";
+  else if (events.length === 0 && page !== "sources") emptyMessage = "No activity for the selected filters.";
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen">
       <Sidebar page={page} onChange={setPage} />
       <main className="flex-1 min-w-0 p-4 md:p-8">
         <PageHeader {...pages[page]} lastUpdated={lastUpdated} />
-        <FilterBar filters={filters} onChange={setFilters} />
+        <FilterBar filters={filters} onChange={setFilters} hideSource={page === "sources"} />
         {emptyMessage ? (
           <EmptyState message={emptyMessage} />
         ) : (
           <>
             {page === "overview" && <Overview data={data} />}
             {page === "activity" && <Activity data={data} />}
+            {page === "sources" && <SourceViews filters={filters} dayCount={dates.length} />}
             {page === "context" && <ContextSwitching data={data} />}
           </>
         )}
