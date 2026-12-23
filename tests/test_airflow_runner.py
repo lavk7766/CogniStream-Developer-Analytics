@@ -5,7 +5,9 @@ import unittest
 
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
+from ingestion.common.validation import write_quarantine_file
 from ingestion.runner import run_ingestion
 
 
@@ -82,6 +84,69 @@ class TestAirflowCallableRunner(unittest.TestCase):
                     per_page=0,
                     output_path=Path(temp_dir) / "output.json",
                 )
+
+    def test_run_ingestion_saves_invalid_records_to_quarantine(self):
+
+        invalid_event = {
+            "event_id": "invalid-001",
+            "user_id": "",
+            "source": "github",
+            "event_type": "github.commit.created",
+            "timestamp": "2026-12-18T10:30:00Z",
+            "project_id": "COGNI-CORE",
+            "metadata": {},
+        }
+
+        class FakeEvent:
+            def to_dict(self):
+                return invalid_event
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            quarantine_path = (
+                Path(temp_dir) / "rejected_events.json"
+            )
+
+            output_path = (
+                Path(temp_dir) / "unified_events.json"
+            )
+
+            with patch(
+                "ingestion.runner.generate_all_events",
+                return_value=[FakeEvent()],
+            ), patch(
+                "ingestion.runner.write_quarantine_file",
+                side_effect=lambda rejected: write_quarantine_file(
+                    rejected,
+                    quarantine_path,
+                ),
+            ):
+                summary = run_ingestion(
+                    output_path=output_path,
+                    generated_at=self.reference_time,
+                )
+
+            self.assertEqual(summary["status"], "success")
+            self.assertEqual(summary["total_count"], 0)
+
+            self.assertTrue(quarantine_path.exists())
+
+            saved_records = json.loads(
+                quarantine_path.read_text(encoding="utf-8")
+            )
+
+            self.assertEqual(len(saved_records), 1)
+
+            self.assertEqual(
+                saved_records[0]["original_record"],
+                invalid_event,
+            )
+
+            self.assertEqual(
+                saved_records[0]["status"],
+                "rejected",
+            )
+
+            self.assertTrue(output_path.exists())
 
 
 if __name__ == "__main__":

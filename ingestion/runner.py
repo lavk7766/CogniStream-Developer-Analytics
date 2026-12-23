@@ -19,7 +19,11 @@ from ingestion.common.source_client import (
     extract_all_events,
 )
 from ingestion.common.logging_config import configure_logging
-from ingestion.common.validation import validate_payload
+from ingestion.common.validation import (
+    validate_payload,
+    validate_and_separate_events,
+    write_quarantine_file,
+)
 
 
 logger = logging.getLogger("cognistream.runner")
@@ -153,7 +157,6 @@ def run_ingestion(
     """
 
     logger.info("CogniStream ingestion pipeline started")
-
     events = generate_all_events(
         count_per_source=count_per_source,
         seed=seed,
@@ -162,8 +165,36 @@ def run_ingestion(
         per_page=per_page,
     )
 
+    # Separate valid events from invalid records.
+    event_dicts = [event.to_dict() for event in events]
+
+    accepted_events, rejected_events = validate_and_separate_events(
+        event_dicts
+    )
+
+    logger.info(
+        "Ingestion validation completed: accepted=%d rejected=%d",
+        len(accepted_events),
+        len(rejected_events),
+    )
+
+    quarantine_path = write_quarantine_file(rejected_events)
+
+    if quarantine_path:
+        logger.warning(
+            "%d invalid records moved to quarantine: %s",
+            len(rejected_events),
+            quarantine_path,
+        )
+
+    # Rebuild the final payload using accepted records only.
+    accepted_activity_events = [
+        ActivityEvent.from_dict(event)
+        for event in accepted_events
+    ]
+
     payload = build_unified_payload(
-        events,
+        accepted_activity_events,
         generated_at=generated_at,
     )
 
@@ -171,11 +202,14 @@ def run_ingestion(
 
     if validation_errors:
         for error in validation_errors:
-            logger.error("Validation error: %s", error)
+            logger.error("Final payload validation error: %s", error)
 
-        raise ValueError("Unified dataset validation failed")
+        raise ValueError("Final unified dataset validation failed")
 
-    logger.info("Unified dataset validation successful")
+    logger.info(
+        "Final payload validation successful: %d accepted events",
+        payload["total_count"],
+    )
 
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)

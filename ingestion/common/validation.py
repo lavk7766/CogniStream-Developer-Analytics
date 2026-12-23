@@ -48,11 +48,10 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
     ]:
         value = event.get(field)
 
-        if value is not None:
-            if not isinstance(value, str) or not value.strip():
-                errors.append(
-                    f"{prefix}: '{field}' must be a non-empty string"
-                )
+        if not isinstance(value, str) or not value.strip():
+            errors.append(
+                f"{prefix}: '{field}' must be a non-empty string"
+            )
 
     source = event.get("source")
     event_type = event.get("event_type")
@@ -79,10 +78,7 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
                 timestamp.replace("Z", "+00:00")
             )
 
-            if (
-                parsed.tzinfo is None
-                or parsed.utcoffset() is None
-            ):
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
                 errors.append(
                     f"{prefix}: timestamp must include timezone"
                 )
@@ -101,6 +97,102 @@ def validate_event(event: Any, index: int = 0) -> list[str]:
 
     return errors
 
+
+def validate_and_separate_events(
+    events: Any,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Separate valid events from invalid events.
+
+    Returns:
+        accepted_events: Events that passed validation.
+        rejected_events: Original events with validation reasons.
+    """
+
+    accepted_events = []
+    rejected_events = []
+
+    if not isinstance(events, list):
+        return [], [{
+            "record_index": None,
+            "original_record": events,
+            "rejection_reasons": ["Events must be provided as a list"],
+            "status": "rejected",
+        }]
+
+    seen_event_ids = set()
+
+    for index, event in enumerate(events):
+        errors = validate_event(event, index)
+
+        # Reject duplicate IDs within this ingestion batch.
+        if isinstance(event, dict):
+            event_id = event.get("event_id")
+
+            if isinstance(event_id, str) and event_id.strip():
+                if event_id in seen_event_ids:
+                    errors.append(
+                        f"Event {index}: duplicate event_id '{event_id}'"
+                    )
+                else:
+                    seen_event_ids.add(event_id)
+
+        if errors:
+            rejected_events.append({
+                "record_index": index,
+                "original_record": event,
+                "rejection_reasons": errors,
+                "status": "rejected",
+            })
+        else:
+            accepted_events.append(event)
+
+    return accepted_events, rejected_events
+
+
+def write_quarantine_file(
+    rejected_events: list[dict[str, Any]],
+    output_path: str | Path = "data/quarantine/rejected_events.json",
+) -> str | None:
+    """Save rejected records and their reasons in a quarantine JSON file."""
+
+    if not rejected_events:
+        return None
+
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    existing_records = []
+
+    # Preserve earlier rejected records when adding a new batch.
+    if destination.exists():
+        try:
+            existing_records = json.loads(
+                destination.read_text(encoding="utf-8")
+            )
+
+            if not isinstance(existing_records, list):
+                raise ValueError("Existing quarantine file must contain a list")
+
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise ValueError(
+                f"Cannot safely read existing quarantine file: {exc}"
+            ) from exc
+
+    existing_records.extend(rejected_events)
+
+    temporary_path = destination.with_suffix(
+        destination.suffix + ".tmp"
+    )
+
+    temporary_path.write_text(
+        json.dumps(existing_records, indent=4, default=str),
+        encoding="utf-8",
+    )
+
+    temporary_path.replace(destination)
+
+    return str(destination.resolve())
 
 
 def validate_payload(payload: Any) -> list[str]:
@@ -133,10 +225,7 @@ def validate_payload(payload: Any) -> list[str]:
                 generated_at.replace("Z", "+00:00")
             )
 
-            if (
-                parsed.tzinfo is None
-                or parsed.utcoffset() is None
-            ):
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
                 errors.append(
                     "generated_at must include timezone"
                 )
@@ -188,14 +277,12 @@ def validate_payload(payload: Any) -> list[str]:
     if not isinstance(source_counts, dict):
         errors.append("source_counts must be a dictionary")
     else:
-        # Reject counts for unsupported sources.
         for source in source_counts:
             if source not in SUPPORTED_SOURCES:
                 errors.append(
                     f"Unsupported source count '{source}'"
                 )
 
-        # Validate every supported source.
         for source in SUPPORTED_SOURCES:
             expected = source_counts.get(source)
 
@@ -214,7 +301,6 @@ def validate_payload(payload: Any) -> list[str]:
                     f"found {actual_source_counts[source]}"
                 )
 
-    # Always return the accumulated validation errors.
     return errors
 
 
