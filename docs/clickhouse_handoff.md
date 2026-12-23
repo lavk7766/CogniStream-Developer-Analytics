@@ -152,3 +152,29 @@ Until this configuration is confirmed, do not blindly retry an entire batch afte
 The writer, validation, connection factory and health-check implementations are locally tested.
 
 Live ClickHouse insertion and database-level retry safety remain pending successful Tailscale connectivity and database configuration verification.
+## Application-Level Idempotency
+
+The ClickHouse writer implements application-level idempotency using
+(source, event_id) as the logical event identity.
+
+Before insertion, it checks existing records independently in
+raw_events and processed_events.
+
+The writer:
+- Skips existing records when their contents match.
+- Inserts only missing records.
+- Rejects conflicting records with the same identity.
+- Supports recovery when one table contains an event and the other does not.
+- Rechecks database state when a previously failed batch is submitted again.
+
+### Limitations
+
+- Designed initially for a single active writer.
+- Concurrent check-and-insert operations are not protected against races.
+- Native non-replicated MergeTree deduplication is unavailable with the
+  currently configured deduplication window of zero.
+- Automatic retry scheduling is not implemented.
+- Live database behaviour has not yet been verified.
+
+Multiple concurrent writers will require additional coordination,
+such as a durable idempotency ledger or an external locking mechanism.

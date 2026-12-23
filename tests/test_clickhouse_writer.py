@@ -1,5 +1,6 @@
 
 import unittest
+import json
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
@@ -13,13 +14,14 @@ from ingestion.common.clickhouse_writer import (
 )
 from ingestion.common.schema import ActivityEvent, Source
 
+from types import SimpleNamespace
 
 class TestClickHouseWriter(unittest.TestCase):
 
     def setUp(self):
         self.client = MagicMock()
         self.writer = ClickHouseWriter(self.client)
-
+        self.client.query.return_value.result_rows = []
         self.event = ActivityEvent(
             event_id="github-001",
             user_id="user_01",
@@ -114,6 +116,174 @@ class TestClickHouseWriter(unittest.TestCase):
         )
         self.assertEqual(self.client.insert.call_count, 2)
 
+    def test_repeated_export_batch_is_idempotent(self):
+        processed_rows, _ = (
+            ClickHouseWriter._prepare_processed_records(
+                [self.processed]
+            )
+        )
+
+        self.client.query.side_effect = [
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(
+                result_rows=[
+                    ("github", self.raw["raw_payload"])
+                ]
+            ),
+            SimpleNamespace(result_rows=processed_rows),
+        ]
+
+        first_result = self.writer.insert_exports(
+            [self.raw],
+            [self.processed],
+        )
+
+        second_result = self.writer.insert_exports(
+            [self.raw],
+            [self.processed],
+        )
+
+        self.assertEqual(
+            first_result,
+            {"raw_inserted": 1, "processed_inserted": 1},
+        )
+
+        self.assertEqual(
+            second_result,
+            {"raw_inserted": 0, "processed_inserted": 0},
+        )
+
+        self.assertEqual(self.client.insert.call_count, 2)
+
+    def test_partial_failure_retry_inserts_only_missing_processed(self):
+        processed_rows, _ = (
+            ClickHouseWriter._prepare_processed_records(
+                [self.processed]
+            )
+        )
+
+        self.client.query.side_effect = [
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(
+                result_rows=[
+                    ("github", self.raw["raw_payload"])
+                ]
+            ),
+            SimpleNamespace(result_rows=[]),
+        ]
+
+        self.client.insert.side_effect = [
+            None,
+            RuntimeError("simulated processed insert failure"),
+            None,
+        ]
+
+        with self.assertRaisesRegex(
+            RuntimeError,
+            "simulated processed insert failure",
+        ):
+            self.writer.insert_exports(
+                [self.raw],
+                [self.processed],
+            )
+
+        retry_result = self.writer.insert_exports(
+            [self.raw],
+            [self.processed],
+        )
+
+        self.assertEqual(
+            retry_result,
+            {"raw_inserted": 0, "processed_inserted": 1},
+        )
+
+        self.assertEqual(self.client.insert.call_count, 3)
+
+        calls = self.client.insert.call_args_list
+
+        self.assertEqual(calls[0].kwargs["table"], "raw_events")
+        self.assertEqual(calls[1].kwargs["table"], "processed_events")
+        self.assertEqual(calls[2].kwargs["table"], "processed_events")
+
+    def test_conflicting_existing_raw_payload_rejected(self):
+        changed_payload = json.loads(self.raw["raw_payload"])
+        changed_payload["metadata"]["branch"] = "different-branch"
+
+        self.client.query.side_effect = [
+            SimpleNamespace(
+                result_rows=[
+                    (
+                        "github",
+                        json.dumps(changed_payload),
+                    )
+                ]
+            ),
+            SimpleNamespace(result_rows=[]),
+        ]
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "Raw event identity conflict",
+        ):
+            self.writer.insert_exports(
+                [self.raw],
+                [self.processed],
+            )
+
+        self.client.insert.assert_not_called()
+    def test_existing_processed_event_missing_from_raw_inserts_only_raw(self):
+        processed_rows, _ = (
+            ClickHouseWriter._prepare_processed_records(
+                [self.processed]
+            )
+        )
+
+        self.client.query.side_effect = [
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(result_rows=processed_rows),
+        ]
+
+        result = self.writer.insert_exports(
+            [self.raw],
+            [self.processed],
+        )
+
+        self.assertEqual(
+            result,
+            {"raw_inserted": 1, "processed_inserted": 0},
+        )
+
+        self.assertEqual(self.client.insert.call_count, 1)
+
+        call = self.client.insert.call_args.kwargs
+        self.assertEqual(call["table"], "raw_events")
+    def test_conflicting_existing_processed_record_rejected(self):
+        processed_rows, _ = (
+            ClickHouseWriter._prepare_processed_records(
+                [self.processed]
+            )
+        )
+
+        conflicting_row = list(processed_rows[0])
+        conflicting_row[1] = "different-user"
+
+        self.client.query.side_effect = [
+            SimpleNamespace(result_rows=[]),
+            SimpleNamespace(result_rows=[conflicting_row]),
+        ]
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "Processed event identity conflict",
+        ):
+            self.writer.insert_exports(
+                [self.raw],
+                [self.processed],
+            )
+
+        self.client.insert.assert_not_called()
     def test_processed_insert_failure_propagates_after_raw_insert(self):
         self.client.insert.side_effect = [
             None,
