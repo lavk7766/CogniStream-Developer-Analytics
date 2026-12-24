@@ -9,6 +9,7 @@ from ingestion.runner import (
     build_unified_payload,
 )
 
+from ingestion.common.schema import ActivityEvent, Source
 from ingestion.common.source_client import MockEventSourceClient
 
 
@@ -20,11 +21,26 @@ class TestUnifiedRunner(unittest.TestCase):
             tzinfo=timezone.utc,
         )
 
+    def create_github_event(self):
+        return ActivityEvent(
+            event_id="github:owner/repo:commit:test123",
+            user_id="developer_01",
+            source=Source.GITHUB,
+            event_type="github.commit.created",
+            timestamp=self.reference_time,
+            project_id="COGNI-CORE",
+            metadata={
+                "repository": "owner/repo",
+                "commit_sha": "test123",
+            },
+        )
+
     def test_generates_correct_total(self):
         events = generate_all_events(
             count_per_source=25,
             end_time=self.reference_time,
         )
+
         self.assertEqual(len(events), 75)
 
     def test_all_three_sources_are_present(self):
@@ -141,6 +157,114 @@ class TestUnifiedRunner(unittest.TestCase):
     def test_negative_count_rejected(self):
         with self.assertRaises(ValueError):
             generate_all_events(count_per_source=-1)
+
+    def test_invalid_github_mode_rejected(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "github_mode",
+        ):
+            generate_all_events(github_mode="invalid")
+
+    def test_live_github_requires_owner_and_repo(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "owner and repository are required",
+        ):
+            generate_all_events(
+                github_mode="live",
+                github_owner="owner",
+                github_repo=None,
+            )
+
+    def test_live_github_mode_uses_existing_client(self):
+        event = self.create_github_event()
+
+        with patch(
+            "ingestion.runner.GitHubRepositoryClient"
+        ) as client_class:
+
+            client = client_class.return_value.__enter__.return_value
+            client.fetch_events.return_value = [event]
+
+            events = generate_all_events(
+                count_per_source=0,
+                project_id="COGNI-CORE",
+                per_page=10,
+                github_mode="live",
+                github_owner="owner",
+                github_repo="repository",
+                github_token="test-token",
+                github_max_pages=2,
+                end_time=self.reference_time,
+            )
+
+        client_class.assert_called_once_with(
+            owner="owner",
+            repo="repository",
+            token="test-token",
+            project_id="COGNI-CORE",
+            per_page=10,
+            max_pages=2,
+        )
+
+        client.fetch_events.assert_called_once()
+        self.assertEqual(events, [event])
+
+    def test_live_github_events_are_unified_with_mock_sources(self):
+        event = self.create_github_event()
+
+        with patch(
+            "ingestion.runner.GitHubRepositoryClient"
+        ) as client_class:
+
+            client = client_class.return_value.__enter__.return_value
+            client.fetch_events.return_value = [event]
+
+            events = generate_all_events(
+                count_per_source=5,
+                github_mode="live",
+                github_owner="owner",
+                github_repo="repository",
+                end_time=self.reference_time,
+            )
+
+        sources = {item.source.value for item in events}
+
+        self.assertEqual(
+            sources,
+            {"github", "slack", "vscode"},
+        )
+
+        self.assertEqual(len(events), 11)
+
+    def test_live_github_client_rejects_wrong_source(self):
+        wrong_event = ActivityEvent(
+            event_id="slack:event-001",
+            user_id="developer_01",
+            source=Source.SLACK,
+            event_type="slack.message.created",
+            timestamp=self.reference_time,
+            project_id="COGNI-CORE",
+            metadata={},
+        )
+
+        with patch(
+            "ingestion.runner.GitHubRepositoryClient"
+        ) as client_class:
+
+            client = client_class.return_value.__enter__.return_value
+            client.fetch_events.return_value = [wrong_event]
+
+            with self.assertRaisesRegex(
+                ValueError,
+                "another source",
+            ):
+                generate_all_events(
+                    count_per_source=0,
+                    github_mode="live",
+                    github_owner="owner",
+                    github_repo="repository",
+                )
 
 
 if __name__ == "__main__":
