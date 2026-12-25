@@ -11,7 +11,19 @@ project_root = Path(__file__).resolve().parents[1]
 load_dotenv(project_root / ".env")
 
 
-VALID_SOURCES = ["GitHub", "Slack", "Jira", "VSCode"]
+VALID_SOURCES = [
+    "GitHub",
+    "Slack",
+    "VSCode",
+    "Jira",
+]
+
+SOURCE_MAPPING = {
+    "github": "GitHub",
+    "slack": "Slack",
+    "vscode": "VSCode",
+    "jira": "Jira",
+}
 
 
 # Step 1: Retrieve raw events from ClickHouse
@@ -148,6 +160,14 @@ def clean_events(structured_events):
         (pl.col("user_id") != "") &
         (pl.col("source") != "") &
         (pl.col("event_type") != "")
+    )
+
+    # Standardize activity source names
+    cleaned = cleaned.with_columns(
+        pl.col("source")
+        .str.to_lowercase()
+        .replace(SOURCE_MAPPING)
+        .alias("source")
     )
 
     # Validate activity sources
