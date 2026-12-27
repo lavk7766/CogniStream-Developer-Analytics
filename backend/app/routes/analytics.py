@@ -1,9 +1,14 @@
+
+import logging
 from datetime import date
 from typing import Optional
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 
 from app.database import get_clickhouse_client
+
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/v1/analytics",
@@ -34,13 +39,14 @@ def build_filters(
         params["end_date"] = end_date
 
     if source:
-        normalized_source = source.lower()
+        normalized_source = source.strip().lower()
+
         if normalized_source not in ALLOWED_SOURCES:
-            from fastapi import HTTPException
             raise HTTPException(
                 status_code=400,
                 detail="Unsupported source. Use github, slack or vscode.",
             )
+
         conditions.append("lower(source) = {source:String}")
         params["source"] = normalized_source
 
@@ -69,14 +75,17 @@ def query_filters(
     project_id: Optional[str],
 ):
     if start_date and end_date and start_date > end_date:
-        from fastapi import HTTPException
         raise HTTPException(
             status_code=400,
             detail="start_date cannot be after end_date.",
         )
 
     return build_filters(
-        start_date, end_date, source, user_id, project_id
+        start_date,
+        end_date,
+        source,
+        user_id,
+        project_id,
     )
 
 
@@ -92,31 +101,45 @@ def analytics_overview(
         start_date, end_date, source, user_id, project_id
     )
 
-    client = get_clickhouse_client()
     try:
-        result = client.query(
-            f"""
-            SELECT
-                count() AS total_events,
-                uniqExact(user_id) AS active_developers,
-                max(ingested_at) AS last_updated
-            FROM cognistream.processed_events
-            {where}
-            """,
-            parameters=params,
-        )
+        client = get_clickhouse_client()
 
-        total_events, active_developers, last_updated = result.result_rows[0]
+        try:
+            result = client.query(
+                f"""
+                SELECT
+                    count() AS total_events,
+                    uniqExact(user_id) AS active_developers,
+                    max(ingested_at) AS last_updated
+                FROM cognistream.processed_events
+                {where}
+                """,
+                parameters=params,
+            )
 
-        return {
-            "total_events": total_events,
-            "active_developers": active_developers,
-            "last_updated": (
-                last_updated.isoformat() if last_updated else None
-            ),
-        }
-    finally:
-        client.close()
+            total_events, active_developers, last_updated = (
+                result.result_rows[0]
+            )
+
+            return {
+                "total_events": total_events,
+                "active_developers": active_developers,
+                "last_updated": (
+                    last_updated.isoformat()
+                    if last_updated
+                    else None
+                ),
+            }
+
+        finally:
+            client.close()
+
+    except Exception as exc:
+        logger.exception("Analytics overview query failed")
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics service is temporarily unavailable.",
+        ) from exc
 
 
 @router.get("/activity")
@@ -131,48 +154,69 @@ def analytics_activity(
         start_date, end_date, source, user_id, project_id
     )
 
-    client = get_clickhouse_client()
     try:
-        daily_result = client.query(
-            f"""
-            SELECT
-                toString(toDate(event_timestamp)) AS date,
-                lower(source) AS source,
-                count() AS events
-            FROM cognistream.processed_events
-            {where}
-            GROUP BY toDate(event_timestamp), lower(source)
-            ORDER BY toDate(event_timestamp), lower(source)
-            """,
-            parameters=params,
-        )
+        client = get_clickhouse_client()
 
-        totals_result = client.query(
-            f"""
-            SELECT
-                lower(source) AS source,
-                count() AS events
-            FROM cognistream.processed_events
-            {where}
-            GROUP BY lower(source)
-            ORDER BY lower(source)
-            """,
-            parameters=params,
-        )
+        try:
+            daily_result = client.query(
+                f"""
+                SELECT
+                    toString(toDate(event_timestamp)) AS date,
+                    lower(source) AS event_source,
+                    count() AS events
+                FROM cognistream.processed_events
+                {where}
+                GROUP BY
+                    toDate(event_timestamp),
+                    lower(source)
+                ORDER BY
+                    toDate(event_timestamp),
+                    lower(source)
+                """,
+                parameters=params,
+            )
 
-        daily = {}
-        for event_date, event_source, count in daily_result.result_rows:
-            daily.setdefault(event_date, {})[event_source] = count
+            totals_result = client.query(
+                f"""
+                SELECT
+                    lower(source) AS event_source,
+                    count() AS events
+                FROM cognistream.processed_events
+                {where}
+                GROUP BY lower(source)
+                ORDER BY lower(source)
+                """,
+                parameters=params,
+            )
 
-        return {
-            "daily": [
-                {"date": event_date, **counts}
-                for event_date, counts in sorted(daily.items())
-            ],
-            "source_totals": [
-                {"source": event_source, "events": count}
-                for event_source, count in totals_result.result_rows
-            ],
-        }
-    finally:
-        client.close()
+            daily = {}
+
+            for event_date, event_source, event_count in (
+                daily_result.result_rows
+            ):
+                daily.setdefault(event_date, {})[event_source] = event_count
+
+            return {
+                "daily": [
+                    {"date": event_date, **counts}
+                    for event_date, counts in sorted(daily.items())
+                ],
+                "source_totals": [
+                    {
+                        "source": event_source,
+                        "events": event_count,
+                    }
+                    for event_source, event_count
+                    in totals_result.result_rows
+                ],
+            }
+
+        finally:
+            client.close()
+
+    except Exception as exc:
+        logger.exception("Analytics activity query failed")
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics service is temporarily unavailable.",
+        ) from exc
