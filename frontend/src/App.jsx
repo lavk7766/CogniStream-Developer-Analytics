@@ -102,6 +102,9 @@ function buildLiveData(rawOverview, rawActivity, dates, mockSwitches) {
     (item) => item && typeof item.source === "string"
   );
   const sourceTotals = new Map(totalRows.map((item) => [item.source, toCount(item.events)]));
+  const excludedSourceEvents = totalRows
+    .filter((item) => !Object.values(sourceFields).includes(item.source))
+    .reduce((sum, item) => sum + toCount(item.events), 0);
 
   const totals = sourceNames.map((name) => {
     const field = sourceFields[name];
@@ -139,6 +142,7 @@ function buildLiveData(rawOverview, rawActivity, dates, mockSwitches) {
     switches: mockSwitches,
     stats,
     missing,
+    excludedSourceEvents,
     isEmpty: toCount(overview.total_events) === 0 && totalSourceEvents === 0,
     lastUpdated: formatUpdated(overview.last_updated),
     kpis: [
@@ -164,7 +168,6 @@ export default function App() {
   const [page, setPage] = useState("overview");
   const [filters, setFilters] = useState(defaultFilters);
   const [liveData, setLiveData] = useState(null);
-  const [liveStatus, setLiveStatus] = useState(USE_API ? "loading" : "off");
   const [liveError, setLiveError] = useState(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -225,8 +228,6 @@ export default function App() {
     if (!USE_API || dates.length === 0) return undefined;
 
     let cancelled = false;
-    setLiveStatus("loading");
-    setLiveError(null);
 
     Promise.all([
       api.overview(apiFilters),
@@ -243,13 +244,16 @@ export default function App() {
         );
 
         setLiveData({ key: filterKey, data: result });
-        setLiveStatus("live");
+        setLiveError(null);
       })
       .catch((error) => {
         if (cancelled) return;
         console.warn("Live analytics unavailable; using mock data.", error);
-        setLiveError(error.message || "Something went wrong.");
-        setLiveStatus("error");
+        setLiveError({
+          key: filterKey,
+          attempt,
+          message: error.message || "Something went wrong.",
+        });
       });
 
     return () => {
@@ -268,13 +272,16 @@ export default function App() {
   const activeLiveData =
     liveData?.key === filterKey ? liveData.data : null;
 
+  const requestError =
+    liveError?.key === filterKey && liveError?.attempt === attempt;
+
   const loadingLive =
-    USE_API && needsApi && liveStatus !== "error" && activeLiveData === null;
+    USE_API && needsApi && !requestError && activeLiveData === null;
 
   const usingLiveData =
-    activeLiveData !== null && needsApi && liveStatus !== "error";
+    activeLiveData !== null && needsApi && !requestError;
 
-  const showErrorBanner = USE_API && needsApi && liveStatus === "error";
+  const showErrorBanner = USE_API && needsApi && requestError;
 
   const data = usingLiveData ? activeLiveData : mockData;
 
@@ -314,13 +321,21 @@ export default function App() {
 
         {showErrorBanner && (
           <ErrorBanner
-            message={liveError}
+            message={liveError.message}
             onRetry={() => setAttempt((a) => a + 1)}
           />
         )}
 
         {usingLiveData && activeLiveData.missing.length > 0 && (
           <PartialNotice fields={activeLiveData.missing} />
+        )}
+
+        {usingLiveData && activeLiveData.excludedSourceEvents > 0 && (
+          <p className="mb-4 rounded-tremor-default border border-blue-200 bg-blue-50 px-4 py-2 text-tremor-label text-blue-800">
+            {activeLiveData.excludedSourceEvents.toLocaleString("en-US")} event(s)
+            from sources not displayed in this dashboard are excluded from the
+            source charts. The Total Events KPI includes all sources.
+          </p>
         )}
 
         {emptyMessage ? (
