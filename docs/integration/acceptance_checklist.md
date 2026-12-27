@@ -41,9 +41,9 @@
 - [x] Root endpoint responds successfully.
 - [x] General health endpoint responds successfully.
 - [x] Database health endpoint logic has mocked success/failure tests.
-- [ ] Live ClickHouse health check verified.
-- [ ] Analytics overview endpoint implemented and tested.
-- [ ] Activity endpoint implemented and tested.
+- [x] Live ClickHouse health check verified.
+- [x] Analytics overview endpoint implemented and tested.
+- [x] Activity endpoint implemented and tested.
 - [ ] Session endpoint implemented and tested.
 - [ ] Context-switch endpoint implemented and tested.
 - [ ] API responses follow the approved contract.
@@ -80,3 +80,59 @@
 
 **Note:** Checked items reflect currently verified implementation or tests.
 Unverified items remain pending until demonstrated.
+
+
+## 8. Verification Update — 26 December 2026
+
+### FastAPI automated tests
+
+Executed from the repository root:
+
+`PYTHONPATH=backend python -m pytest backend/tests -v`
+
+Result: **11 passed, 0 failed.**
+
+Verified:
+- Analytics overview endpoint with mocked ClickHouse response.
+- Analytics activity endpoint with mocked ClickHouse responses.
+- Unsupported source validation.
+- Invalid date-range validation.
+- Parameterized query filters.
+- Root and general health endpoints.
+- Database health success and failure handling.
+- Database client cleanup in tested paths.
+
+### Remaining limitations
+
+- Analytics tests use mocked ClickHouse responses, including simulated database query failures.
+- At the time of this 26 December verification, live ClickHouse connectivity from Lav's machine remained unverified; it was subsequently verified on 27 December 2026.
+- Session and context-switch endpoints are not implemented in the inspected backend.
+- Analytics query failure handling is covered by mocked HTTP 503 tests; live database failure behavior remains unverified.
+- Full API and dashboard integration remains pending.
+
+**Verification date:** 26 December 2026.
+
+## 9. Remote ClickHouse Verification — 27 December 2026
+
+### Live connectivity from Lav's Mac
+
+Verified the remote ClickHouse server through Manash's Tailscale connection.
+
+- Tailscale peer `100.105.31.122` was online.
+- TCP port `8123` was reachable from Lav's Mac.
+- HTTP request to `/ping` returned `HTTP 200 OK` with response `Ok.`
+- Python `clickhouse_connect` successfully executed `SELECT 1`.
+- FastAPI `/health/database` returned HTTP 200 with `{"status": "healthy", "database": "ClickHouse"}`.
+- Query result: `[(1,)]`.
+- Database client closed successfully.
+
+**Result:** Remote ClickHouse connectivity verified from Lav's Mac on 27 December 2026.
+
+### Remaining limitations
+
+- FastAPI `/health/database` was verified against the live remote server and returned HTTP 200.
+- Session and context-switch endpoints remain unimplemented.
+- Automated ingestion-to-ClickHouse insertion and full end-to-end integration remain pending.
+- Live dashboard integration remains pending.
+
+**Verification date:** 27 December 2026.

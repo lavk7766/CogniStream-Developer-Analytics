@@ -113,3 +113,33 @@ def test_analytics_filters_are_parameterized(mock_get_client):
     assert parameters["user_id"] == "user-1"
     assert parameters["project_id"] == "project-1"
     mock_client.close.assert_called_once()
+
+
+@patch("app.routes.analytics.get_clickhouse_client")
+def test_analytics_overview_database_failure(mock_get_client):
+    mock_client = MagicMock()
+    mock_get_client.return_value = mock_client
+    mock_client.query.side_effect = RuntimeError("Database connection failed")
+
+    response = client.get("/api/v1/analytics/overview")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == (
+        "Analytics service is temporarily unavailable."
+    )
+    mock_client.close.assert_called_once()
+
+
+@patch("app.routes.analytics.get_clickhouse_client")
+def test_analytics_activity_database_failure(mock_get_client):
+    mock_client = MagicMock()
+    mock_get_client.return_value = mock_client
+    mock_client.query.side_effect = RuntimeError("Database connection failed")
+
+    response = client.get("/api/v1/analytics/activity")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == (
+        "Analytics service is temporarily unavailable."
+    )
+    mock_client.close.assert_called_once()
