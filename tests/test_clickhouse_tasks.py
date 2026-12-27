@@ -2,21 +2,16 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
-
-from ingestion.clickhouse_tasks import (
-    check_database_readiness,
-    validate_clickhouse_database,
-)
 from ingestion.insert_clickhouse_batch import load_clickhouse_batch
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from ingestion.clickhouse_tasks import (
     check_database_readiness,
     validate_clickhouse_database,
+    run_database_load_task,
+    run_post_load_validation_task,
 )
-
 
 class TestClickHouseReadiness(unittest.TestCase):
 
@@ -203,6 +198,105 @@ class TestClickHouseBatchLoader(unittest.TestCase):
         self.assertEqual(result["new_raw_records"], 0)
         self.assertEqual(result["new_processed_records"], 0)
         client.insert.assert_not_called()
+class TestClickHouseAirflowTasks(unittest.TestCase):
+
+    def test_database_load_task(self):
+        client = Mock()
+
+        expected_result = {
+            "status": "success",
+            "executed": True,
+            "raw_table_total": 79,
+            "processed_table_total": 79,
+        }
+
+        with patch(
+            "ingestion.insert_clickhouse_batch.load_clickhouse_batch",
+            return_value=expected_result,
+        ) as mock_loader:
+
+            result = run_database_load_task(
+                client,
+                execute=True,
+            )
+
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["task_name"], "run_database_load_task")
+        self.assertTrue(result["executed"])
+        mock_loader.assert_called_once_with(client, execute=True)
+
+    def test_post_load_validation_success(self):
+        client = Mock()
+
+        client.query.side_effect = [
+            Mock(result_rows=[(79,)]),
+            Mock(result_rows=[(79,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+        ]
+
+        load_result = {
+            "executed": True,
+            "raw_table_total": 79,
+            "processed_table_total": 79,
+        }
+
+        result = run_post_load_validation_task(
+            client,
+            load_result,
+        )
+
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["raw_count"], 79)
+        self.assertEqual(result["processed_count"], 79)
+        self.assertTrue(result["row_counts_verified"])
+        self.assertEqual(
+            result["task_name"],
+            "run_post_load_validation_task",
+        )
+
+    def test_post_load_validation_fails_for_dry_run(self):
+        client = Mock()
+
+        load_result = {
+            "executed": False,
+            "raw_table_total": 79,
+            "processed_table_total": 79,
+        }
+
+        with self.assertRaises(RuntimeError):
+            run_post_load_validation_task(
+                client,
+                load_result,
+            )
+
+        client.query.assert_not_called()
+
+    def test_post_load_validation_fails_on_row_count_mismatch(self):
+        client = Mock()
+
+        client.query.side_effect = [
+            Mock(result_rows=[(79,)]),
+            Mock(result_rows=[(79,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+            Mock(result_rows=[(0,)]),
+        ]
+
+        load_result = {
+            "executed": True,
+            "raw_table_total": 80,
+            "processed_table_total": 79,
+        }
+
+        with self.assertRaises(RuntimeError):
+            run_post_load_validation_task(
+                client,
+                load_result,
+            )
 
 
 if __name__ == "__main__":

@@ -177,3 +177,69 @@ def validate_clickhouse_database(
         "missing_processed_ids": missing_processed,
         "missing_raw_ids": missing_raw,
     }
+
+def run_database_load_task(
+    client: Any,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """
+    Airflow task interface for loading validated events into ClickHouse.
+
+    execute=False performs a safe dry run.
+    execute=True inserts only missing records.
+    """
+    from ingestion.insert_clickhouse_batch import load_clickhouse_batch
+
+    result = load_clickhouse_batch(
+        client,
+        execute=execute,
+    )
+
+    return {
+        **result,
+        "task_name": "run_database_load_task",
+    }
+
+
+def run_post_load_validation_task(
+    client: Any,
+    load_result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Airflow task interface for validating database records after loading.
+
+    Checks database integrity and verifies expected row counts
+    when an executed load result is provided.
+    """
+    if load_result is not None and not load_result.get("executed", False):
+        raise RuntimeError(
+            "Post-load validation requires an executed database load."
+        )
+
+    result = validate_clickhouse_database(client)
+
+    if load_result is not None:
+        expected_raw = (
+            load_result["raw_table_total"]
+        )
+        expected_processed = (
+            load_result["processed_table_total"]
+        )
+
+        if result["raw_count"] != expected_raw:
+            raise RuntimeError(
+                f"Raw row count mismatch: expected {expected_raw}, "
+                f"found {result['raw_count']}."
+            )
+
+        if result["processed_count"] != expected_processed:
+            raise RuntimeError(
+                f"Processed row count mismatch: expected "
+                f"{expected_processed}, found {result['processed_count']}."
+            )
+
+    return {
+        **result,
+        "task_name": "run_post_load_validation_task",
+        "row_counts_verified": True,
+    }
