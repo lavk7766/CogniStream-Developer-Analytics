@@ -136,13 +136,19 @@ def analytics_activity(
         daily_result = client.query(
             f"""
             SELECT
-                toString(toDate(event_timestamp)) AS date,
-                lower(source) AS source,
+                toString(event_date) AS date,
+                event_source,
                 count() AS events
-            FROM cognistream.processed_events
-            {where}
-            GROUP BY toDate(event_timestamp), lower(source)
-            ORDER BY toDate(event_timestamp), lower(source)
+            FROM
+            (
+                SELECT
+                    toDate(event_timestamp) AS event_date,
+                    lower(source) AS event_source
+                FROM cognistream.processed_events
+                {where}
+            )
+            GROUP BY event_date, event_source
+            ORDER BY event_date, event_source
             """,
             parameters=params,
         )
@@ -150,12 +156,17 @@ def analytics_activity(
         totals_result = client.query(
             f"""
             SELECT
-                lower(source) AS source,
+                event_source AS source,
                 count() AS events
-            FROM cognistream.processed_events
-            {where}
-            GROUP BY lower(source)
-            ORDER BY lower(source)
+            FROM
+            (
+                SELECT
+                    lower(source) AS event_source
+                FROM cognistream.processed_events
+                {where}
+            )
+            GROUP BY event_source
+            ORDER BY event_source
             """,
             parameters=params,
         )
