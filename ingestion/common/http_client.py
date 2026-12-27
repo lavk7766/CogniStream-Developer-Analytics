@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import logging
@@ -9,7 +8,6 @@ from urllib.parse import urljoin
 
 import requests
 
-
 logger = logging.getLogger("cognistream.http")
 
 
@@ -18,7 +16,11 @@ class ApiClientError(Exception):
 
 
 class HttpJsonClient:
-    """Reusable HTTP GET client with timeout and retry support."""
+    """Reusable HTTP GET client with timeout and retry support.
+
+    HTTP 429 responses honor the server's Retry-After header when it contains
+    a numeric delay. Other retryable failures retain exponential backoff.
+    """
 
     RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
 
@@ -33,23 +35,18 @@ class HttpJsonClient:
         sleep: Callable[[float], None] = time.sleep,
         auth: tuple[str, str] | None = None,
     ) -> None:
-
         if not isinstance(base_url, str) or not base_url.strip():
             raise ValueError("base_url cannot be empty")
-
         if (
             not isinstance(max_attempts, int)
             or isinstance(max_attempts, bool)
             or max_attempts < 1
         ):
             raise ValueError("max_attempts must be positive")
-
         if backoff_factor < 0:
             raise ValueError("backoff_factor cannot be negative")
-
         if token and auth is not None:
             raise ValueError("Use either Bearer token or Basic auth, not both")
-
         if auth is not None:
             if (
                 not isinstance(auth, tuple)
@@ -59,9 +56,7 @@ class HttpJsonClient:
                     for value in auth
                 )
             ):
-                raise ValueError(
-                    "auth must contain a username and password/token"
-                )
+                raise ValueError("auth must contain a username and password/token")
 
         self.base_url = base_url.rstrip("/") + "/"
         self.token = token
@@ -69,17 +64,9 @@ class HttpJsonClient:
         self.timeout = timeout
         self.max_attempts = max_attempts
         self.backoff_factor = backoff_factor
-
-        self.session = (
-            session if session is not None else requests.Session()
-        )
-
+        self.session = session if session is not None else requests.Session()
         self.sleep = sleep
-
-        self.headers = {
-            "Accept": "application/json",
-        }
-
+        self.headers = {"Accept": "application/json"}
         if token:
             self.headers["Authorization"] = f"Bearer {token}"
 
@@ -88,11 +75,9 @@ class HttpJsonClient:
         path: str,
         params: dict[str, Any] | None = None,
     ) -> Any:
-
         url = urljoin(self.base_url, path.lstrip("/"))
 
         for attempt in range(1, self.max_attempts + 1):
-
             try:
                 response = self.session.get(
                     url,
@@ -101,30 +86,23 @@ class HttpJsonClient:
                     timeout=self.timeout,
                     auth=self.auth,
                 )
-
             except (requests.Timeout, requests.ConnectionError) as exc:
-
                 if attempt == self.max_attempts:
                     raise ApiClientError(
                         f"API connection failed after {attempt} attempts"
                     ) from exc
-
                 delay = self.backoff_factor * (2 ** (attempt - 1))
-
                 logger.warning(
                     "API connection failed; retry %d/%d in %.2f seconds",
                     attempt,
                     self.max_attempts - 1,
                     delay,
                 )
-
                 self.sleep(delay)
                 continue
 
             status = response.status_code
-
             if status in self.RETRYABLE_STATUSES:
-
                 if attempt == self.max_attempts:
                     raise ApiClientError(
                         f"API returned retryable HTTP status {status} "
@@ -132,19 +110,26 @@ class HttpJsonClient:
                     )
 
                 delay = self.backoff_factor * (2 ** (attempt - 1))
-
+                if status == 429:
+                    retry_after = getattr(response, "headers", {}).get("Retry-After")
+                    if retry_after is not None:
+                        try:
+                            delay = max(0.0, float(retry_after))
+                        except (TypeError, ValueError):
+                            logger.warning(
+                                "API returned an invalid Retry-After header; "
+                                "using exponential backoff"
+                            )
                 logger.warning(
                     "API returned HTTP %d; retrying in %.2f seconds",
                     status,
                     delay,
                 )
-
                 self.sleep(delay)
                 continue
 
             try:
                 response.raise_for_status()
-
             except requests.HTTPError as exc:
                 raise ApiClientError(
                     f"API request failed with HTTP status {status}"
@@ -152,11 +137,8 @@ class HttpJsonClient:
 
             try:
                 return response.json()
-
             except ValueError as exc:
-                raise ApiClientError(
-                    "API returned invalid JSON"
-                ) from exc
+                raise ApiClientError("API returned invalid JSON") from exc
 
         raise ApiClientError("API request failed")
 
