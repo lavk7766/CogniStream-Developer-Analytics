@@ -72,15 +72,20 @@ function formatUpdated(iso) {
 
 // Turns the API responses into the shape the pages use.
 // Tolerates null, missing or malformed fields and reports what was missing.
-function buildLiveData(rawOverview, rawActivity, dates, mockSwitches) {
+function buildLiveData(rawOverview, rawActivity, rawContextSwitching, dates) {
   const overview = rawOverview && typeof rawOverview === "object" ? rawOverview : {};
   const activity = rawActivity && typeof rawActivity === "object" ? rawActivity : {};
+  const contextSwitching = rawContextSwitching && typeof rawContextSwitching === "object"
+    ? rawContextSwitching
+    : {};
 
   const missing = [];
   if (overview.total_events == null) missing.push("total_events");
   if (overview.active_developers == null) missing.push("active_developers");
   if (!Array.isArray(activity.daily)) missing.push("daily");
   if (!Array.isArray(activity.source_totals)) missing.push("source_totals");
+  if (contextSwitching.total_switches == null) missing.push("total_switches");
+  if (!Array.isArray(contextSwitching.daily)) missing.push("context_switching.daily");
 
   const dailyRows = (Array.isArray(activity.daily) ? activity.daily : []).filter(
     (row) => row && typeof row.date === "string"
@@ -135,11 +140,17 @@ function buildLiveData(rawOverview, rawActivity, dates, mockSwitches) {
     };
   });
 
-  const mockSwitchKpi = buildKpis([], mockSwitches)[2];
+  const switchRows = (Array.isArray(contextSwitching.daily) ? contextSwitching.daily : [])
+    .filter((row) => row && typeof row.date === "string");
+  const switchesByDate = new Map(switchRows.map((row) => [row.date, toCount(row.switches)]));
+  const switches = dates.map((date) => ({
+    date: label(date),
+    Switches: switchesByDate.get(date) ?? 0,
+  }));
 
   return {
     daily,
-    switches: mockSwitches,
+    switches,
     stats,
     missing,
     excludedSourceEvents,
@@ -157,8 +168,9 @@ function buildLiveData(rawOverview, rawActivity, dates, mockSwitches) {
         description: "Developers with at least one recorded event",
       },
       {
-        ...mockSwitchKpi,
-        description: "Mock estimate; not supplied by the backend yet",
+        title: "Context Switches",
+        metric: toCount(contextSwitching.total_switches).toLocaleString("en-US"),
+        description: "Live source changes across GitHub, Slack and VS Code",
       },
     ],
   };
@@ -175,7 +187,7 @@ export default function App() {
     () => ({
       startDate: filters.startDate,
       endDate: filters.endDate,
-      source: filters.source,
+      source: page === "sources" || page === "context" ? "all" : filters.source,
       developer: filters.developer,
       project: filters.project,
     }),
@@ -185,13 +197,14 @@ export default function App() {
       filters.source,
       filters.developer,
       filters.project,
+      page,
     ]
   );
 
   const filterKey = JSON.stringify([
     filters.startDate,
     filters.endDate,
-    filters.source,
+    page === "sources" || page === "context" ? "all" : filters.source,
     filters.developer,
     filters.project,
   ]);
@@ -232,15 +245,16 @@ export default function App() {
     Promise.all([
       api.overview(apiFilters),
       api.activity(apiFilters),
+      api.contextSwitching(apiFilters),
     ])
-      .then(([overview, activity]) => {
+      .then(([overview, activity, contextSwitching]) => {
         if (cancelled) return;
 
         const result = buildLiveData(
           overview,
           activity,
-          dates,
-          mockData.switches
+          contextSwitching,
+          dates
         );
 
         setLiveData({ key: filterKey, data: result });
@@ -267,7 +281,8 @@ export default function App() {
     attempt,
   ]);
 
-  const needsApi = page === "overview" || page === "activity";
+  const needsApi =
+    page === "overview" || page === "activity" || page === "sources" || page === "context";
 
   const activeLiveData =
     liveData?.key === filterKey ? liveData.data : null;
@@ -294,7 +309,7 @@ export default function App() {
   } else if (
     !usingLiveData &&
     !loadingLive &&
-    events.length === 0 &&
+    (page === "context" ? switchEvents.length === 0 : events.length === 0) &&
     page !== "sources"
   ) {
     emptyMessage = "No activity for the selected filters.";
@@ -316,7 +331,7 @@ export default function App() {
         <FilterBar
           filters={filters}
           onChange={setFilters}
-          hideSource={page === "sources"}
+          hideSource={page === "sources" || page === "context"}
         />
 
         {showErrorBanner && (
@@ -330,7 +345,7 @@ export default function App() {
           <PartialNotice fields={activeLiveData.missing} />
         )}
 
-        {usingLiveData && activeLiveData.excludedSourceEvents > 0 && (
+        {page !== "context" && usingLiveData && activeLiveData.excludedSourceEvents > 0 && (
           <p className="mb-4 rounded-tremor-default border border-blue-200 bg-blue-50 px-4 py-2 text-tremor-label text-blue-800">
             {activeLiveData.excludedSourceEvents.toLocaleString("en-US")} event(s)
             from sources not displayed in this dashboard are excluded from the
@@ -347,7 +362,12 @@ export default function App() {
             {page === "overview" && <Overview data={data} />}
             {page === "activity" && <Activity data={data} />}
             {page === "sources" && (
-              <SourceViews filters={filters} dayCount={dates.length} />
+              <SourceViews
+                filters={filters}
+                dayCount={dates.length}
+                data={activeLiveData}
+                usingLiveData={usingLiveData}
+              />
             )}
             {page === "context" && <ContextSwitching data={data} />}
           </>

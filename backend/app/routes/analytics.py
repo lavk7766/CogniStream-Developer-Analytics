@@ -187,3 +187,89 @@ def analytics_activity(
         }
     finally:
         client.close()
+
+
+@router.get("/context-switching")
+def analytics_context_switching(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    source: Optional[str] = Query(None),
+    user_id: Optional[str] = Query(None),
+    project_id: Optional[str] = Query(None),
+):
+    # Source is intentionally ignored: context switching requires
+    # comparing events across all three active sources.
+    where, params = query_filters(
+        start_date, end_date, None, user_id, project_id
+    )
+
+    client = get_clickhouse_client()
+    try:
+        result = client.query(
+            f"""
+            WITH ordered_events AS
+            (
+                SELECT
+                    toDate(event_timestamp) AS event_date,
+                    user_id,
+                    event_id,
+                    lower(source) AS event_source,
+                    lagInFrame(
+                        lower(source),
+                        1,
+                        ''
+                    ) OVER
+                    (
+                        PARTITION BY user_id, toDate(event_timestamp)
+                        ORDER BY event_timestamp, event_id
+                        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                    ) AS previous_source
+                FROM cognistream.processed_events
+                {where}
+                {"AND" if where else "WHERE"}
+                    lower(source) IN ('github', 'slack', 'vscode')
+            )
+            SELECT
+                toString(event_date) AS date,
+                countIf(
+                    previous_source != ''
+                    AND previous_source != event_source
+                ) AS switches
+            FROM ordered_events
+            GROUP BY event_date
+            ORDER BY event_date
+            """,
+            parameters=params,
+        )
+
+        daily_counts = {
+            event_date: count
+            for event_date, count in result.result_rows
+        }
+
+        daily = []
+
+        if start_date and end_date:
+            current_date = start_date
+            while current_date <= end_date:
+                date_key = current_date.isoformat()
+                daily.append({
+                    "date": date_key,
+                    "switches": daily_counts.get(date_key, 0),
+                })
+                from datetime import timedelta
+                current_date += timedelta(days=1)
+        else:
+            daily = [
+                {"date": event_date, "switches": count}
+                for event_date, count in sorted(daily_counts.items())
+            ]
+
+        return {
+            "total_switches": sum(
+                item["switches"] for item in daily
+            ),
+            "daily": daily,
+        }
+    finally:
+        client.close()

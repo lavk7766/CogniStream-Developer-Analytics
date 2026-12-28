@@ -113,3 +113,62 @@ def test_analytics_filters_are_parameterized(mock_get_client):
     assert parameters["user_id"] == "user-1"
     assert parameters["project_id"] == "project-1"
     mock_client.close.assert_called_once()
+
+
+@patch("app.routes.analytics.get_clickhouse_client")
+def test_analytics_context_switching(mock_get_client):
+    mock_client = MagicMock()
+    mock_get_client.return_value = mock_client
+
+    mock_client.query.return_value.result_rows = [
+        ("2026-12-21", 2),
+        ("2026-12-23", 1),
+    ]
+
+    response = client.get(
+        "/api/v1/analytics/context-switching",
+        params={
+            "start_date": "2026-12-20",
+            "end_date": "2026-12-23",
+            "source": "jira",
+            "user_id": "user-1",
+            "project_id": "project-1",
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["total_switches"] == 3
+    assert data["daily"] == [
+        {"date": "2026-12-20", "switches": 0},
+        {"date": "2026-12-21", "switches": 2},
+        {"date": "2026-12-22", "switches": 0},
+        {"date": "2026-12-23", "switches": 1},
+    ]
+
+    query_args = mock_client.query.call_args
+    sql = query_args.args[0]
+    parameters = query_args.kwargs["parameters"]
+
+    assert "lagInFrame" in sql
+    assert "lower(source) IN ('github', 'slack', 'vscode')" in sql
+    assert "PARTITION BY user_id, toDate(event_timestamp)" in sql
+    assert "ORDER BY event_timestamp, event_id" in sql
+    assert "source" not in parameters
+    assert parameters["user_id"] == "user-1"
+    assert parameters["project_id"] == "project-1"
+    mock_client.close.assert_called_once()
+
+
+def test_context_switching_rejects_invalid_date_range():
+    response = client.get(
+        "/api/v1/analytics/context-switching",
+        params={
+            "start_date": "2026-12-23",
+            "end_date": "2026-12-20",
+        },
+    )
+
+    assert response.status_code == 400
+    assert "start_date cannot be after end_date" in response.json()["detail"]

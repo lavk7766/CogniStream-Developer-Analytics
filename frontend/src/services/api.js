@@ -93,4 +93,9 @@ export const api = {
   databaseHealth: () => apiGet("/health/database"),
   overview: (filters) => apiGet("/api/v1/analytics/overview", filters),
   activity: (filters) => apiGet("/api/v1/analytics/activity", filters),
+  contextSwitching: (filters) =>
+    apiGet("/api/v1/analytics/context-switching", {
+      ...filters,
+      source: "all",
+    }),
 };
