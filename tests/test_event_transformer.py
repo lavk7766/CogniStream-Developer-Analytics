@@ -1,5 +1,8 @@
+
+import tempfile
 import unittest
 from datetime import datetime
+from pathlib import Path
 
 import polars as pl
 
@@ -201,6 +204,46 @@ class TestEventTransformer(unittest.TestCase):
             cleaned.schema["event_timestamp"],
             pl.Datetime("us", "UTC")
         )
+
+    def test_parquet_save_and_reload(self):
+
+        df = self.make_dataframe([
+            self.make_event(event_id="E001"),
+            self.make_event(event_id="E002")
+        ])
+
+        cleaned, stats = clean_events(df)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+
+            output_file = Path(temp_dir) / "test_events.parquet"
+
+            cleaned.write_parquet(output_file)
+
+            verified = pl.read_parquet(output_file)
+
+            # Verify record count
+            self.assertEqual(
+                verified.height,
+                cleaned.height
+            )
+
+            # Verify schema
+            self.assertEqual(
+                verified.schema,
+                cleaned.schema
+            )
+
+            # Verify duplicate records
+            duplicate_count = (
+                verified
+                .group_by(["source", "event_id"])
+                .len()
+                .filter(pl.col("len") > 1)
+                .height
+            )
+
+            self.assertEqual(duplicate_count, 0)
 
 
 if __name__ == "__main__":

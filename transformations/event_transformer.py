@@ -265,6 +265,40 @@ def main():
     print("\nFinal DataFrame Schema:")
     print(cleaned_events.schema)
 
+        # Step 5: Save cleaned events as a Parquet dataset
+    output_dir = project_root / "data" / "processed"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_file = output_dir / "cleaned_developer_events.parquet"
+
+    cleaned_events.write_parquet(output_file)
+
+    print(f"\nCleaned dataset saved successfully: {output_file}")
+
+    # Step 6: Verify saved dataset
+    verified_events = pl.read_parquet(output_file)
+
+    duplicate_count = (
+        verified_events
+        .group_by(["source", "event_id"])
+        .len()
+        .filter(pl.col("len") > 1)
+        .height
+    )
+
+    print("\nParquet Verification:")
+    print(f"Saved records: {verified_events.height}")
+    print(f"Duplicate records: {duplicate_count}")
+    print(f"Schema matches: {verified_events.schema == cleaned_events.schema}")
+
+    if verified_events.height != cleaned_events.height:
+        raise RuntimeError("Saved record count does not match cleaned record count.")
+
+    if duplicate_count != 0:
+        raise RuntimeError("Duplicate records found in saved dataset.")
+
+    if verified_events.schema != cleaned_events.schema:
+        raise RuntimeError("Saved dataset schema does not match.")
 
 if __name__ == "__main__":
     main()
