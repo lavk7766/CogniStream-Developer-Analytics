@@ -26,3 +26,12 @@ models/*.joblib
 # System
 .DS_Store
 *.log
+
+# Local Airflow virtual environment
+.venv-airflow/
+
+# Local Airflow runtime data
+.airflow/
+
+# Generated CogniStream pipeline artifacts
+data/generated/
