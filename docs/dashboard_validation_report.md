@@ -1,8 +1,8 @@
 # CogniStream Dashboard Validation Report
 
-**Validation date:** 29 December 2026  
-**Validated by:** Ankush Pal  
-**Role:** Frontend & BI Dashboard Developer  
+**Validation date:** 29 December 2026
+**Validated by:** Ankush Pal
+**Role:** Frontend & BI Dashboard Developer
 **Branch:** `ankush-pal`
 
 ## 1. Validation Scope
@@ -56,7 +56,7 @@ Context switches count transitions between consecutive events from different nor
 
 ## 6. Overall Result
 
-**Backend validation: Passed**  
+**Backend validation: Passed**
 **Frontend manual validation: Passed**
 
 All listed dashboard checks passed. Data freshness and the limitations above remain documented for review.
