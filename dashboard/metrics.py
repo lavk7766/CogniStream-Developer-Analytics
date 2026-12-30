@@ -184,3 +184,217 @@ def calculate_task_switches(events):
     )
 
     return events[columns].reset_index(drop=True)
+
+
+def calculate_context_switches(
+    events,
+    gap_minutes=DEFAULT_SESSION_GAP_MINUTES,
+):
+    """
+    Detect context changes within the same developer session.
+
+    Context dimensions:
+    - Project
+    - Source
+    - Event type
+
+    Transitions across separate sessions are excluded.
+    """
+    events = prepare_events(events)
+
+    columns = [
+        "user_id",
+        "event_timestamp",
+        "session_number",
+        "previous_project",
+        "project_id",
+        "project_switch",
+        "previous_source",
+        "source",
+        "source_switch",
+        "previous_event_type",
+        "event_type",
+        "event_type_switch",
+        "context_switch",
+    ]
+
+    if events.empty:
+        return pd.DataFrame(columns=columns)
+
+    events["gap_minutes"] = (
+        events.groupby("user_id")["event_timestamp"]
+        .diff()
+        .dt.total_seconds()
+        .div(60)
+    )
+
+    events["new_session"] = (
+        events["gap_minutes"].isna()
+        | (events["gap_minutes"] > gap_minutes)
+    )
+
+    events["session_number"] = (
+        events.groupby("user_id")["new_session"].cumsum()
+    )
+
+    group_columns = ["user_id", "session_number"]
+
+    events["previous_project"] = (
+        events.groupby(group_columns)["project_id"].shift(1)
+    )
+
+    events["previous_source"] = (
+        events.groupby(group_columns)["source"].shift(1)
+    )
+
+    events["previous_event_type"] = (
+        events.groupby(group_columns)["event_type"].shift(1)
+    )
+
+    events["project_switch"] = (
+        events["project_id"].notna()
+        & events["previous_project"].notna()
+        & (events["project_id"] != events["previous_project"])
+    )
+
+    events["source_switch"] = (
+        events["source"].notna()
+        & events["previous_source"].notna()
+        & (events["source"] != events["previous_source"])
+    )
+
+    events["event_type_switch"] = (
+        events["event_type"].notna()
+        & events["previous_event_type"].notna()
+        & (events["event_type"] != events["previous_event_type"])
+    )
+
+    events["context_switch"] = (
+        events["project_switch"]
+        | events["source_switch"]
+        | events["event_type_switch"]
+    )
+
+    return events[columns].reset_index(drop=True)
+
+
+def calculate_session_gaps(sessions):
+    """
+    Calculate the time between consecutive sessions
+    belonging to the same developer.
+    """
+    columns = [
+        "user_id",
+        "previous_session_number",
+        "session_number",
+        "previous_end_time",
+        "start_time",
+        "gap_minutes",
+    ]
+
+    if sessions.empty:
+        return pd.DataFrame(columns=columns)
+
+    ordered = sessions.sort_values(
+        ["user_id", "start_time"]
+    ).copy()
+
+    ordered["previous_session_number"] = (
+        ordered.groupby("user_id")["session_number"].shift(1)
+    )
+
+    ordered["previous_end_time"] = (
+        ordered.groupby("user_id")["end_time"].shift(1)
+    )
+
+    ordered["gap_minutes"] = (
+        ordered["start_time"] - ordered["previous_end_time"]
+    ).dt.total_seconds() / 60
+
+    gaps = ordered.dropna(
+        subset=["previous_end_time"]
+    )
+
+    return gaps[columns].reset_index(drop=True)
+
+
+def calculate_developer_session_summary(
+    sessions,
+    session_gaps=None,
+    context_switches=None,
+):
+    """
+    Calculate supporting session aggregates per developer.
+    """
+    columns = [
+        "user_id",
+        "total_sessions",
+        "total_events",
+        "average_session_span_minutes",
+        "longest_session_span_minutes",
+        "recorded_duration_seconds",
+        "average_session_gap_minutes",
+        "context_switches",
+    ]
+
+    if sessions.empty:
+        return pd.DataFrame(columns=columns)
+
+    summary = (
+        sessions.groupby("user_id")
+        .agg(
+            total_sessions=("session_number", "count"),
+            total_events=("event_count", "sum"),
+            average_session_span_minutes=(
+                "elapsed_span_minutes", "mean"
+            ),
+            longest_session_span_minutes=(
+                "elapsed_span_minutes", "max"
+            ),
+            recorded_duration_seconds=(
+                "recorded_duration_seconds",
+                lambda values: values.sum(min_count=1),
+            ),
+        )
+        .reset_index()
+    )
+
+    if session_gaps is not None and not session_gaps.empty:
+        gap_summary = (
+            session_gaps.groupby("user_id")["gap_minutes"]
+            .mean()
+            .rename("average_session_gap_minutes")
+            .reset_index()
+        )
+
+        summary = summary.merge(
+            gap_summary,
+            on="user_id",
+            how="left",
+        )
+    else:
+        summary["average_session_gap_minutes"] = float("nan")
+
+    if context_switches is not None and not context_switches.empty:
+        switch_summary = (
+            context_switches.groupby("user_id")["context_switch"]
+            .sum()
+            .rename("context_switches")
+            .reset_index()
+        )
+
+        summary = summary.merge(
+            switch_summary,
+            on="user_id",
+            how="left",
+        )
+    else:
+        summary["context_switches"] = 0
+
+    summary["context_switches"] = (
+        summary["context_switches"].fillna(0).astype(int)
+    )
+
+    return summary[columns].sort_values(
+        "user_id"
+    ).reset_index(drop=True)
