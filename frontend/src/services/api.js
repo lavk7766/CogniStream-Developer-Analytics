@@ -71,13 +71,32 @@ async function apiGet(endpoint, filters = {}) {
   }
 
   if (!response.ok) {
-    let detail = `API request failed (${response.status})`;
+    let body = null;
+
     try {
-      const body = await response.json();
-      if (typeof body?.detail === "string") detail = body.detail;
+      body = await response.json();
     } catch {
-      // keep the default message
+      // The response may not contain JSON.
     }
+
+    const databaseDetail = body?.detail;
+    let detail;
+
+    if (
+      databaseDetail &&
+      typeof databaseDetail === "object" &&
+      databaseDetail.database === "ClickHouse" &&
+      databaseDetail.status === "unhealthy"
+    ) {
+      detail = "ClickHouse database is unavailable. Live analytics could not be loaded.";
+    } else if (response.status >= 500) {
+      detail = `Analytics API server error (HTTP ${response.status}). Live data is unavailable.`;
+    } else if (typeof databaseDetail === "string") {
+      detail = databaseDetail;
+    } else {
+      detail = `API request failed (${response.status}).`;
+    }
+
     throw new ApiError(detail, response.status);
   }
 
