@@ -72,3 +72,70 @@ The current connectivity failure prevents a fresh verification of ClickHouse dat
 **Status: Pending external connectivity verification.**
 
 The issue has been identified and documented. Restoration of ClickHouse connectivity and verification of fresh ingestion remain outstanding.
+
+## 8. Follow-up Investigation — 31 December 2026
+
+Further connectivity checks were performed from Windows and WSL.
+
+### 8.1 Windows Tailscale and TCP Checks
+
+- Tailscale successfully reached `100.105.31.122` through a DERP relay.
+- A direct peer connection was not established during the test.
+- Windows `Test-NetConnection` to port `8123` returned `TcpTestSucceeded: True`.
+
+### 8.2 WSL Connectivity Checks
+
+- TCP connectivity to `100.105.31.122:8123` succeeded using `nc`.
+- HTTP requests to `/` and `/ping` were reset by the remote peer.
+- HTTPS requests were also reset.
+- FastAPI database health continued to report `ConnectionResetError(104, 'Connection reset by peer')`.
+
+These results establish TCP reachability but do not establish that the ClickHouse HTTP service is responding correctly.
+
+### 8.3 Frontend and CORS Error Handling
+
+The browser initially reported a CORS failure when the analytics overview endpoint returned HTTP 500.
+
+The CORS middleware was moved to wrap the complete FastAPI application so that unhandled server-error responses also receive the required CORS headers.
+
+The frontend API error handling was also improved to provide clearer messages for server and database health errors.
+
+Verification results:
+
+- `/health` returned HTTP 200 with the expected CORS header.
+- `/health/database` returned HTTP 503 while ClickHouse remained unavailable.
+- `/api/v1/analytics/overview` returned HTTP 500 with the expected CORS header.
+- The React dashboard correctly displayed mock data and the HTTP 500 fallback message.
+- Backend tests: 11 passed, 1 non-blocking deprecation warning.
+- Frontend lint: 0 warnings and 0 errors.
+- Frontend production build: successful, with an existing large-bundle warning.
+
+Code changes were committed and pushed to `ankush-pal`:
+
+- Commit: `b473152`
+- Message: `fix(api): preserve CORS headers on server errors`
+
+### 8.4 Remote Service Diagnostics Still Required
+
+The local Docker Desktop Linux engine was unavailable on Stella during the investigation. Therefore, local Docker commands could not verify Manash's remote ClickHouse container.
+
+Manash needs to verify the following directly on his machine:
+
+1. Whether `cognistream-clickhouse` is running.
+2. Whether its HTTP service is listening on port `8123`.
+3. Whether the container port is correctly exposed through the Tailscale Serve configuration.
+4. Whether the container logs show service or connection errors.
+
+### 8.5 Updated Assessment
+
+The CORS issue affecting browser access to backend error responses has been fixed and verified.
+
+The ClickHouse connectivity issue remains unresolved. Windows and WSL can establish TCP connectivity to the shared host, but HTTP and HTTPS requests are reset by the remote endpoint.
+
+The root cause has not been established. Fresh ingestion and current data availability also remain unverified.
+
+## 9. Updated Investigation Outcome
+
+**Status: Partially resolved — frontend/backend error handling fixed; remote ClickHouse connectivity pending.**
+
+The dashboard now handles backend failures correctly without presenting mock data as live data. Restoration of the remote ClickHouse service and verification of fresh ingestion require further investigation on Manash's machine.
