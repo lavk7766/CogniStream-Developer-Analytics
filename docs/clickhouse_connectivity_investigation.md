@@ -139,3 +139,33 @@ The root cause has not been established. Fresh ingestion and current data availa
 **Status: Partially resolved — frontend/backend error handling fixed; remote ClickHouse connectivity pending.**
 
 The dashboard now handles backend failures correctly without presenting mock data as live data. Restoration of the remote ClickHouse service and verification of fresh ingestion require further investigation on Manash's machine.
+
+## 10. January 1, 2027 — API retry after backend startup
+
+### Backend startup
+- Started the FastAPI backend locally using Uvicorn.
+- Application startup completed successfully.
+- Uvicorn was listening on `0.0.0.0:8000`.
+
+### API verification attempt
+Retried the following endpoints from WSL:
+
+- `GET /health/database`
+- `GET /api/v1/analytics/overview`
+
+Both requests timed out after approximately 20 seconds with curl error 28 and zero response bytes.
+
+### Current assessment
+- Backend process startup succeeded.
+- API responsiveness was not confirmed during this attempt.
+- The timeout does not establish whether the cause is ClickHouse connectivity, query execution, or another backend issue.
+- Latest known overview timestamp remains December 21, 2026, from the previous successful validation.
+- Fresh ingestion after December 21 remains unverified.
+
+### Next investigation
+Resume the investigation on January 2:
+1. Inspect backend terminal logs while requesting the endpoints.
+2. Check ClickHouse responsiveness independently.
+3. Investigate the API timeout before changing backend configuration.
+4. Verify whether new events have arrived.
+5. Update validation documentation after successful checks.
