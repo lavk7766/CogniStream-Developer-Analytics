@@ -169,3 +169,44 @@ Resume the investigation on January 2:
 3. Investigate the API timeout before changing backend configuration.
 4. Verify whether new events have arrived.
 5. Update validation documentation after successful checks.
+
+## 11. January 2, 2027 — Fresh ingestion and API verification
+
+### Backend and database checks
+- FastAPI database health returned HTTP 200.
+- ClickHouse database status: healthy.
+- Analytics overview returned HTTP 200.
+- Latest overview: 154 total events and 7 active developers.
+- Latest API update timestamp: `2027-01-02T07:52:57.616000`.
+
+### Fresh ingestion confirmation
+Manash reported that a fresh batch of 75 synthetic events was manually inserted into ClickHouse.
+
+- Previous total: 79 events.
+- New total: 154 events.
+- Latest event timestamp: December 31, 2026.
+- Latest ingestion date: January 2, 2027.
+- Zero duplicate IDs reported in both raw and processed tables.
+- Manash reported that all 143 automated tests passed.
+
+### Analytics API verification
+For the date range December 15–31, 2026:
+
+| Metric | Result |
+|---|---:|
+| Total events in selected range | 127 |
+| GitHub | 44 |
+| Slack | 40 |
+| VS Code | 42 |
+| Jira | 1 |
+| Context switches | 48 |
+
+The source totals sum to 127. The three active source views sum to 126 because Jira is excluded from those views.
+
+### Operational assessment
+- The January 1 API timeout was no longer reproducible during the January 2 verification.
+- Fresh manual synthetic ingestion is confirmed.
+- Automated scheduling and live-source ingestion have not yet been verified.
+- Manash reported 18.90% memory utilization on January 2 and no recurrence of the previously observed background-merge `MEMORY_LIMIT_EXCEEDED` warning in the inspected logs after December 31; monitoring continues.
+
+**Status: API and database verification passed; fresh manual ingestion confirmed. Automated ingestion remains unverified.**

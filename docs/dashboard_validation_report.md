@@ -1,6 +1,6 @@
 # CogniStream Dashboard Validation Report
 
-**Validation date:** 31 December 2026
+**Validation date:** 2 January 2027
 **Validated by:** Ankush Pal
 **Role:** Frontend & BI Dashboard Developer
 **Branch:** `ankush-pal`
@@ -100,3 +100,74 @@ Context switches count transitions between consecutive events from different nor
 **Remote ClickHouse connectivity: Recovered and verified**
 
 All tested backend endpoints and all four dashboard pages passed validation on December 31, 2026. Fresh ingestion after December 21 and the ClickHouse background merge memory warning remain outstanding operational items.
+
+
+## 7. January 2, 2027 — Fresh data and dashboard revalidation
+
+### 7.1 Backend verification
+
+| Check | Result |
+|---|---|
+| ClickHouse database health | Passed — HTTP 200 |
+| Analytics overview | Passed — HTTP 200 |
+| Total events across all available dates | 154 |
+| Active developers | 7 |
+| Latest API update timestamp | 2 January 2027, 07:52:57 UTC |
+
+Manash confirmed that 75 fresh synthetic events were manually inserted, increasing the total from 79 to 154.
+
+### 7.2 Activity API — December 15–31
+
+| Source | Events |
+|---|---:|
+| GitHub | 44 |
+| Slack | 40 |
+| VS Code | 42 |
+| Jira | 1 |
+| **Total** | **127** |
+
+The three active dashboard sources account for 126 events. The remaining Jira event is included in Total Events but excluded from source charts.
+
+### 7.3 Context-switching API
+
+- Total context switches: **48**.
+- Jira excluded from the calculation.
+- Daily results matched the refreshed dashboard chart.
+
+### 7.4 Frontend manual revalidation
+
+| Dashboard page | Verification |
+|---|---|
+| Overview | 127 events, 7 developers, 48 context switches |
+| Activity | Source chart and comparison totals match API |
+| Source Views — GitHub | 44 events, average 2.6/day |
+| Source Views — Slack | 40 events, average 2.4/day |
+| Source Views — VS Code | 42 events, average 2.5/day |
+| Context Switching | 48 switches; daily trend matches API |
+| Live API indicator and update timestamp | Verified |
+
+Screenshots confirmed that all four dashboard pages display the refreshed data.
+
+### 7.5 Ingestion and operational limitations
+
+According to Manash:
+
+- 75 synthetic events were manually ingested.
+- Zero duplicate IDs were reported in raw and processed tables.
+- All 143 automated tests passed.
+
+These database checks and automated test results were reported by Manash; they were not independently rerun as part of this frontend validation.
+
+Manash reported 18.90% memory utilization on January 2 and no recurrence of the previously observed background-merge `MEMORY_LIMIT_EXCEEDED` warning in the inspected logs after December 31; monitoring continues.
+
+Automated scheduling and continuous live-source ingestion remain unverified.
+
+### 7.6 Updated outcome
+
+**Backend/API verification: Passed**
+
+**Fresh manual ingestion: Confirmed**
+
+**Frontend dashboard revalidation: Passed**
+
+**Automated scheduling and live-source ingestion: Pending verification**
