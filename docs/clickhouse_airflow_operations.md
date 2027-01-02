@@ -194,3 +194,32 @@ Persistent memory configuration and long-term stability remain under investigati
 - Live source ingestion has not been verified.
 - Fresh batch insertion requires approval.
 - Permanent resolution of background merge memory warnings has not been verified.
+
+## 16. Fresh Batch Loading Results — January 2, 2027
+
+- Fresh synthetic raw records inserted: 75
+- Fresh synthetic processed records inserted: 75
+- Total raw records: 154
+- Total processed records: 154
+- Raw duplicate IDs: 0
+- Processed duplicate IDs: 0
+- Latest event timestamp (UTC): 2026-12-31 11:59:14.527
+- Latest ingestion timestamp (UTC): 2027-01-02 07:52:57.616
+- Repeat dry-run: Passed
+- New records identified on repeat dry-run: 0
+
+Manual synthetic batch ingestion and duplicate prevention were successfully verified.
+
+Live-source ingestion and automated Airflow scheduling remain unverified.
+
+## 17. Post-Insertion Memory Verification
+
+- Container memory usage: 729.3 MiB
+- Memory utilization: 18.90%
+- CPU utilization: 15.69%
+- Active background merges: None
+- Latest recorded memory error: December 31, 2026
+- No newer memory-limit errors observed in the inspected log.
+
+Persistent memory configuration remains pending.
+Continued monitoring is recommended.
