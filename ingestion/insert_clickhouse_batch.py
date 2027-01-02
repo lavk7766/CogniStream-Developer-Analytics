@@ -209,7 +209,11 @@ def load_clickhouse_batch(
     return summary
 
 
-def main(execute=False):
+def main(
+    execute=False,
+    raw_file=RAW_FILE,
+    processed_file=PROCESSED_FILE,
+):
     """Command-line entry point."""
 
     load_dotenv(PROJECT_ROOT / ".env")
@@ -232,6 +236,8 @@ def main(execute=False):
         summary = load_clickhouse_batch(
             client,
             execute=execute,
+            raw_file=raw_file,
+            processed_file=processed_file,
         )
 
         print("\nClickHouse insertion summary")
@@ -253,6 +259,20 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
+        "--raw-file",
+        type=Path,
+        default=RAW_FILE,
+        help="Path to the raw events JSON file.",
+    )
+
+    parser.add_argument(
+        "--processed-file",
+        type=Path,
+        default=PROCESSED_FILE,
+        help="Path to the processed events JSON file.",
+    )
+
+    parser.add_argument(
         "--execute",
         action="store_true",
         help="Actually insert missing records. Without this flag, only preview.",
@@ -260,4 +280,8 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    main(execute=args.execute)
+    main(
+        execute=args.execute,
+        raw_file=args.raw_file,
+        processed_file=args.processed_file,
+    )

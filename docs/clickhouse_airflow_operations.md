@@ -115,3 +115,82 @@ No additional records were inserted during these checks.
 
 These commands provide reusable operations for Airflow integration.
 They do not create, deploy, or schedule an Airflow DAG.
+
+## 10. Fresh Synthetic Batch Generation
+
+Generate a separate synthetic dataset using a new seed:
+
+```powershell
+python -m ingestion.runner --count-per-source 25 --seed 43 --output data/generated/unified_events_fresh.json
+```
+
+The ingestion runner currently uses mock GitHub, Slack, and VS Code event generators.
+
+Using a different seed generates different deterministic event identities.
+
+This operation does not insert records into ClickHouse.
+
+## 11. Configurable ClickHouse Export
+
+Export the fresh dataset into a separate directory:
+
+```powershell
+python -m ingestion.export_clickhouse_batch --input data/generated/unified_events_fresh.json --output-dir data/generated/fresh_batch
+```
+
+The exporter supports custom input files and output directories without overwriting the default batch when a separate output directory is selected.
+
+## 12. Configurable Batch Loading
+
+Preview the fresh batch:
+
+```powershell
+python -m ingestion.insert_clickhouse_batch --raw-file data/generated/fresh_batch/clickhouse_raw_records.json --processed-file data/generated/fresh_batch/clickhouse_processed_records.json
+```
+
+Dry-run mode remains enabled by default.
+
+Actual insertion requires the explicit `--execute` flag and approval before loading synthetic records into a shared database.
+
+## 13. Verification Results — January 2, 2027
+
+| Verification | Result |
+|---|---|
+| ClickHouse connectivity | Passed |
+| Fresh synthetic events generated | 75 |
+| Raw records exported | 75 |
+| Processed records exported | 75 |
+| New raw records identified | 75 |
+| New processed records identified | 75 |
+| Records inserted | 0 |
+| Existing database raw records | 79 |
+| Existing database processed records | 79 |
+| Complete automated test suite | 143 passed |
+
+## 14. ClickHouse Memory Monitoring
+
+Monitor container memory utilization:
+
+```powershell
+docker stats cognistream-clickhouse --no-stream
+```
+
+Inspect recent memory-limit errors:
+
+```powershell
+docker exec cognistream-clickhouse bash -c "grep -a 'MEMORY_LIMIT_EXCEEDED' /var/log/clickhouse-server/clickhouse-server.err.log | tail -n 5"
+```
+
+The latest inspected memory-limit error was recorded on December 31, 2026.
+
+On January 2, 2027, sampled container memory utilization was 14.51%.
+
+Persistent memory configuration and long-term stability remain under investigation.
+
+## 15. Current Limitations
+
+- Generated events are synthetic, not live developer activity.
+- Automated Airflow scheduling has not been verified.
+- Live source ingestion has not been verified.
+- Fresh batch insertion requires approval.
+- Permanent resolution of background merge memory warnings has not been verified.
